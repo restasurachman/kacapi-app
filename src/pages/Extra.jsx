@@ -42,9 +42,9 @@ export function Profile() {
         {h.map((x) => <tr key={x.t}><td style={{ font: 'inherit', color: 'inherit' }}>{new Date(x.t).toLocaleDateString('id-ID')}</td><td>{mod[x.mode]}</td><td>{x.level}</td><td>{x.benar}/{x.total}</td><td>{x.skor}</td></tr>)}</tbody></table></div>
         : <div className="slot">Belum ada riwayat. <Link to="praktik">Mulai latihan</Link></div>}
       <h2 style={{ marginTop: 32 }}>Pengaturan akun</h2>
-      <button className="btn out sm" disabled={!h.length} onClick={() => { a.clearHistory(); bump((n) => n + 1); a.notify('Riwayat dihapus.'); }}>Hapus riwayat latihan</button>
+      <button className="btn out sm" disabled={!h.length} onClick={async () => { const r = await a.clearHistory(); bump((n) => n + 1); r ? a.notify(r, 'err') : a.notify('Riwayat dihapus.'); }}>Hapus riwayat latihan</button>
       {ask && <Modal title="Keluar dari akun?" onClose={() => setAsk(false)}><p>Anda perlu masuk lagi untuk membuka Teknik dan Praktik.</p>
-        <div className="btns"><button className="btn out" onClick={() => setAsk(false)}>Batal</button><button className="btn" onClick={() => { a.logout(); a.notify('Anda telah keluar.'); go(''); }}>Keluar</button></div></Modal>}
+        <div className="btns"><button className="btn out" onClick={() => setAsk(false)}>Batal</button><button className="btn" onClick={async () => { go(''); await a.logout(); a.notify('Anda telah keluar.'); }}>Keluar</button></div></Modal>}
     </div>
   );
 }

@@ -7,7 +7,7 @@
     "dev": "vite --host",
     "build": "vite build",
     "preview": "vite preview --host",
-    "test": "node --import ./tests/register.mjs tests/notation.test.mjs && node --import ./tests/register.mjs tests/cacarakan.test.mjs"
+    "test": "node --import ./tests/register.mjs tests/notation.test.mjs && node --import ./tests/register.mjs tests/cacarakan.test.mjs && node tests/auth.test.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^9.114.0",
