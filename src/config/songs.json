@@ -1,0 +1,20 @@
+[
+ {
+  "title": "Latihan 1: tangga nada naik-turun (La4 ke Da1)",
+  "bpm": 120,
+  "catatan": "Latihan teknis, bukan lagu tradisional.",
+  "notes": "La4/0.5 Ti4/0.5 Na4/0.5 Mi4/0.5 Da4/0.5 La3/0.5 Ti3/0.5 Na3/0.5 Mi3/0.5 Da3/0.5 La2/0.5 Ti2/0.5 Na2/0.5 Mi2/0.5 Da2/0.5 La1/0.5 Ti1/0.5 Na1/0.5 Mi1/0.5 Da1/0.5 Mi1/0.5 Na1/0.5 Ti1/0.5 La1/0.5 Da2/0.5 Mi2/0.5 Na2/0.5 Ti2/0.5 La2/0.5 Da3/0.5 Mi3/0.5 Na3/0.5 Ti3/0.5 La3/0.5 Da4/0.5 Mi4/0.5 Na4/0.5 Ti4/0.5 La4/0.5"
+ },
+ {
+  "title": "Latihan 2: pola dua tangan, nada berjarak oktaf",
+  "bpm": 80,
+  "catatan": "Tanda + berarti dua senar dipetik bersamaan.",
+  "notes": "La3+La2/1 Ti3+Ti2/1 Na3+Na2/1 Mi3+Mi2/1 Da3+Da2/2 r/1 Da3+Da2/1 Mi3+Mi2/1 Na3+Na2/1 Ti3+Ti2/1 La3+La2/2"
+ },
+ {
+  "title": "Contoh format (ganti dengan notasi lagu Anda)",
+  "bpm": 90,
+  "catatan": "Nada = Da/Mi/Na/Ti/La + oktaf 1-4 (sesuai nama sampel). /angka = ketukan (default 1), r = jeda, + = serempak.",
+  "notes": "Da2/1 Mi2/1 Na2/2 r/1 Ti2/1 La2/2"
+ }
+]
