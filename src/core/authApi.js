@@ -40,10 +40,11 @@ const toUser = (u) => u && { id: u.id, email: u.email, name: u.user_metadata?.na
 
 export function createRemote({ url, key, fetch: f = globalThis.fetch?.bind(globalThis), local = globalThis.localStorage, session = globalThis.sessionStorage, origin = '' }) {
   const base = url.replace(/\/+$/, '');
+  // Kunci baru (sb_publishable_...) bukan JWT: kirim lewat header apikey saja; Authorization hanya berisi token pengguna.
   const req = async (path, { method = 'GET', body, token, headers } = {}) => {
     let res;
     try {
-      res = await f(base + path, { method, headers: { apikey: key, 'Content-Type': 'application/json', Authorization: 'Bearer ' + (token || key), ...headers }, body: body ? JSON.stringify(body) : undefined });
+      res = await f(base + path, { method, headers: { apikey: key, 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}), ...headers }, body: body ? JSON.stringify(body) : undefined });
     } catch { throw new AuthError('Tidak dapat terhubung ke server. Periksa koneksi internet Anda.', 'network', true); }
     const txt = await res.text(), data = txt ? jparse(txt) : null;
     if (!res.ok) throw new AuthError(translate(data, res.status), data?.error_code || data?.code);
@@ -72,6 +73,15 @@ export function createRemote({ url, key, fetch: f = globalThis.fetch?.bind(globa
   };
   const authed = async (path, opt = {}) => { const t = await token(); if (!t) throw new AuthError(EXPIRED, 'no_session'); return req(path, { ...opt, token: t }); };
 
+  // Sumber utama nama/username adalah tabel `profiles`; metadata akun dipakai bila tabel belum ada.
+  const withProfile = async (u) => {
+    if (!u) return u;
+    try {
+      const [p] = (await authed('/rest/v1/profiles?select=username,name&id=eq.' + encodeURIComponent(u.id))) || [];
+      return p ? { ...u, name: p.name || u.name, username: p.username || u.username } : u;
+    } catch { return u; }
+  };
+
   return {
     remote: true,
     async restore() {
@@ -82,7 +92,7 @@ export function createRemote({ url, key, fetch: f = globalThis.fetch?.bind(globa
         try { const u = await req('/auth/v1/user', { token: t }); s = { ...s, user: u }; (s.where === 'local' ? local : session)?.setItem(SK, JSON.stringify({ ...s, where: undefined })); }
         catch (e) { if (!e.network) clear(); return null; }
       }
-      return toUser(s.user);
+      return withProfile(toUser(s.user));
     },
     // Tautan email (konfirmasi / pemulihan) mendarat di URL#access_token=...; panggil sebelum router membaca hash.
     acceptHash(hash) {
@@ -95,12 +105,12 @@ export function createRemote({ url, key, fetch: f = globalThis.fetch?.bind(globa
     },
     async register({ name, username, email, password }) {
       const d = await req('/auth/v1/signup', { method: 'POST', body: { email, password, data: { name, username } } });
-      if (d?.access_token) { save(d, true); return { user: toUser(d.user), confirm: false }; }
+      if (d?.access_token) { save(d, true); return { user: await withProfile(toUser(d.user)), confirm: false }; }
       return { user: null, confirm: true };
     },
     async login(email, password, remember = true) {
       const d = await req('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password } });
-      save(d, remember); return toUser(d.user);
+      save(d, remember); return withProfile(toUser(d.user));
     },
     async logout() { const t = await token().catch(() => null); clear(); if (t) { try { await req('/auth/v1/logout', { method: 'POST', token: t }); } catch { /* sesi lokal sudah dihapus */ } } },
     recover: (email) => req('/auth/v1/recover?redirect_to=' + encodeURIComponent(origin + '/'), { method: 'POST', body: { email } }),

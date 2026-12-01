@@ -26,8 +26,9 @@ function fakeServer({ confirm = false } = {}) {
     if (path === '/auth/v1/user' && o.method === 'PUT') return body.password.length < 8 ? json(422, { error_code: 'weak_password' }) : json(200, {});
     if (path.startsWith('/auth/v1/recover')) return json(200, {});
     if (path === '/auth/v1/logout') return json(204, null);
+    if (path.startsWith('/rest/v1/profiles')) return users.withProfiles ? json(200, [{ username: 'dari_tabel', name: 'Nama Tabel' }]) : json(404, {});
     if (path.startsWith('/rest/v1/results')) {
-      if (o.headers.Authorization === 'Bearer KEY') return json(401, { message: 'JWT' });
+      if (!o.headers.Authorization) return json(401, { message: 'JWT' });
       if (o.method === 'POST') { results.unshift(body); return json(201, null); }
       if (o.method === 'DELETE') { results.length = 0; return json(204, null); }
       return json(200, results.slice(0, 20));
@@ -49,6 +50,15 @@ const mk = (srv, extra = {}) => { const local = store(), session = store(); retu
   assert.ok(srv.calls.find((c) => c.path.startsWith('/rest') && c.method === 'POST').auth.startsWith('Bearer at'), 'memakai token pengguna, bukan anon key');
   await b.clearHistory(); assert.equal((await b.history()).length, 0);
   ok('daftar, simpan, baca, hapus riwayat memakai token pengguna');
+}
+// kunci publishable baru: hanya header apikey, tanpa Authorization untuk panggilan anonim
+{
+  const srv = fakeServer(), { b } = mk(srv, { key: 'sb_publishable_abc' });
+  await b.register({ name: 'A', username: 'a', email: 'a@b.co', password: 'rahasia123' });
+  const signup = srv.calls.find((c) => c.path === '/auth/v1/signup'); assert.equal(signup.auth, undefined);
+  await b.login('a@b.co', 'rahasia123'); assert.equal(srv.calls.find((c) => c.path.includes('grant_type=password')).auth, undefined);
+  assert.equal((await b.history()).length, 0); assert.ok(srv.calls.at(-1).auth.startsWith('Bearer at'));
+  ok('kunci sb_publishable_: apikey saja untuk anonim, token pengguna untuk data');
 }
 // konfirmasi email
 { const { b, local } = mk(fakeServer({ confirm: true })); const r = await b.register({ name: 'A', username: 'a', email: 'a@b.co', password: 'rahasia123' }); assert.equal(r.confirm, true); assert.equal(local.getItem('vk20.sess'), null); ok('daftar dengan konfirmasi email: belum ada sesi'); }
@@ -99,6 +109,15 @@ const mk = (srv, extra = {}) => { const local = store(), session = store(); retu
   await b.updatePassword('passwordbaru1'); await assert.rejects(b.updatePassword('pendek'), /terlalu lemah/);
   await b.recover('a@b.co'); assert.ok(srv.calls.at(-1).path.includes(encodeURIComponent('https://app.test/')));
   ok('tautan pemulihan: sesi dari hash, ambil pengguna, ubah password, kirim email pemulihan');
+}
+// profil dari tabel database
+{
+  const srv = fakeServer(), { b } = mk(srv); srv.users.withProfiles = true;
+  const r = await b.register({ name: 'Ani', username: 'ani', email: 'a@b.co', password: 'rahasia123' });
+  assert.equal(r.user.username, 'dari_tabel'); assert.equal((await b.restore()).name, 'Nama Tabel');
+  assert.ok(srv.calls.some((c) => c.path.startsWith('/rest/v1/profiles?select=username,name&id=eq.')), 'membaca tabel profiles');
+  srv.users.withProfiles = false; assert.equal((await b.login('a@b.co', 'rahasia123')).username, 'ani'); // tabel belum ada: pakai metadata
+  ok('profil dibaca dari tabel profiles, cadangan ke metadata akun');
 }
 // tanpa sesi
 { const { b } = mk(fakeServer()); await assert.rejects(b.history(), /Sesi berakhir/); assert.equal(await b.restore(), null); ok('tanpa sesi: riwayat ditolak'); }

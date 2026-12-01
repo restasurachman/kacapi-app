@@ -5,8 +5,10 @@ create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   username text not null,
   name text not null default '',
+  email text,
   created_at timestamptz not null default now()
 );
+alter table public.profiles add column if not exists email text;
 create unique index if not exists profiles_username_key on public.profiles (lower(username));
 alter table public.profiles enable row level security;
 drop policy if exists "profil sendiri (baca)" on public.profiles;
@@ -17,8 +19,8 @@ create policy "profil sendiri (baca)" on public.profiles for select using (auth.
 create or replace function public.handle_new_user() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
-  insert into public.profiles (id, username, name)
-  values (new.id, new.raw_user_meta_data->>'username', coalesce(new.raw_user_meta_data->>'name', ''));
+  insert into public.profiles (id, username, name, email)
+  values (new.id, new.raw_user_meta_data->>'username', coalesce(new.raw_user_meta_data->>'name', ''), new.email);
   return new;
 end $$;
 drop trigger if exists on_auth_user_created on auth.users;

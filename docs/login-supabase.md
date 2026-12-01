@@ -21,3 +21,8 @@ Kunci anon memang publik; yang melindungi data adalah Row Level Security di `sch
 - "Ingat saya" dicentang: sesi di localStorage. Tidak dicentang: hilang saat tab ditutup.
 - "Lupa password?": isi email di formulir login, klik tautan itu, tautan email membuka halaman `#/reset`.
 - Email bawaan Supabase dibatasi beberapa email per jam; untuk produksi pasang SMTP sendiri (Authentication -> SMTP).
+
+## Memeriksa data tersimpan
+- Supabase -> Authentication -> Users: daftar akun (password tersimpan sebagai hash, tidak terbaca).
+- Supabase -> Table Editor -> `profiles`: username, nama, email. `results`: riwayat latihan per pengguna.
+- Bila halaman login menampilkan "Mode lokal", variabel Supabase belum terbaca; isi di Vercel lalu Redeploy.

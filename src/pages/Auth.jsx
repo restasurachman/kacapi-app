@@ -21,6 +21,15 @@ const Split = ({ children }) => (
     <div className="r">{children}</div>
   </div>
 );
+// Peringatan bila Supabase belum dikonfigurasi: akun hanya tersimpan di browser ini.
+const LocalNote = () => {
+  const { remote } = useAuth();
+  return remote ? null : (
+    <div role="note" style={{ background: '#fff4d6', color: '#5c4400', border: '1px solid #e8c766', borderRadius: 8, padding: '8px 12px', marginBottom: 12, fontSize: 14 }}>
+      Mode lokal: akun dan riwayat hanya tersimpan di browser ini dan tidak ikut ke perangkat lain. Hubungkan Supabase agar data tersimpan di server (docs/login-supabase.md).
+    </div>
+  );
+};
 const mail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function Login() {
@@ -40,7 +49,7 @@ export function Login() {
   };
   return (
     <Split><form onSubmit={submit} noValidate>
-      <h2>Selamat Datang</h2><p className="muted">Silakan masuk untuk melanjutkan perjalanan belajar Anda.</p>
+      <h2>Selamat Datang</h2><p className="muted">Silakan masuk untuk melanjutkan perjalanan belajar Anda.</p><LocalNote />
       {e.form && <div className="err" role="alert" style={{ marginBottom: 12 }}>{e.form}</div>}
       <Field label="Email" type="email" v={f.email} set={(v) => setF({ ...f, email: v })} err={e.email} />
       <Field label="Password" pw v={f.pw} set={(v) => setF({ ...f, pw: v })} err={e.pw} />
@@ -71,7 +80,7 @@ export function Register() {
   };
   return (
     <Split><form onSubmit={submit} noValidate>
-      <h2>Buat Akun</h2><p className="muted">Pendaftaran terbuka untuk semua pengguna.</p>
+      <h2>Buat Akun</h2><p className="muted">Pendaftaran terbuka untuk semua pengguna.</p><LocalNote />
       {e.form && <div className="err" role="alert" style={{ marginBottom: 12 }}>{e.form}</div>}
       <Field label="Nama lengkap" v={f.name} set={set('name')} err={e.name} /><Field label="Username" v={f.username} set={set('username')} err={e.username} />
       <Field label="Email" type="email" v={f.email} set={set('email')} err={e.email} /><Field label="Password" pw v={f.pw} set={set('pw')} err={e.pw} />
