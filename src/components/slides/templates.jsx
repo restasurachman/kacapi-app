@@ -11,11 +11,22 @@ const Note = ({ s }) => s.caption || s.source ? <p className="sl-cap">{s.caption
 export function TitleSlide({ s }) {
   return (
     <div className="sl-title">
-      <div><h1>{s.title}</h1><p className="sl-sub">{s.subtitle}</p>{s.content?.map((t) => <p key={t}>{t}</p>)}</div>
-      <svg viewBox="0 0 260 200" className="sl-art" role="img" aria-label="Ilustrasi skema kacapi dengan senar">
-        <rect x="20" y="30" width="220" height="140" rx="16" fill="rgba(255,255,255,.08)" stroke="#E7B65C" strokeWidth="2" />
-        {Array.from({ length: 12 }, (_, i) => <line key={i} x1="46" x2="214" y1={48 + i * 9.5} y2={48 + i * 9.5} stroke={i > 7 ? '#E7B65C' : '#fff'} strokeWidth="1.4" opacity=".85" />)}
-        <rect x="40" y="42" width="6" height="116" rx="3" fill="#E7B65C" />
+      <div><span className="sl-eyebrow">Virtual Kacapi 20</span><h1>{s.title}</h1><p className="sl-sub">{s.subtitle}</p>{s.content?.map((t) => <p key={t}>{t}</p>)}</div>
+      <svg viewBox="0 0 320 240" className="sl-art" role="img" aria-label="Ilustrasi kacapi dengan senar">
+        <defs>
+          <linearGradient id="kcBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F4D38A" /><stop offset="1" stopColor="#C98E2E" /></linearGradient>
+          <linearGradient id="kcTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4A2589" /><stop offset="1" stopColor="#32175E" /></linearGradient>
+        </defs>
+        <circle cx="160" cy="120" r="108" fill="rgba(231,182,92,.14)" />
+        <circle cx="160" cy="120" r="78" fill="rgba(255,255,255,.07)" />
+        <rect x="26" y="52" width="268" height="136" rx="20" fill="url(#kcBody)" />
+        <rect x="38" y="62" width="244" height="116" rx="12" fill="url(#kcTop)" />
+        {Array.from({ length: 10 }, (_, i) => <circle key={'p' + i} cx="54" cy={72 + i * 11} r="3.2" fill="#E7B65C" />)}
+        {Array.from({ length: 10 }, (_, i) => <line key={'s' + i} x1="60" x2="262" y1={72 + i * 11} y2={72 + i * 11} stroke={i > 6 ? '#E7B65C' : '#fff'} strokeWidth={i > 6 ? 1.8 : 1.2} opacity=".9" />)}
+        <rect x="258" y="64" width="6" height="112" rx="3" fill="#E7B65C" />
+        <text x="262" y="30" fontSize="26" fill="#E7B65C" opacity=".9" aria-hidden="true">♪</text>
+        <text x="40" y="222" fontSize="20" fill="#fff" opacity=".6" aria-hidden="true">♫</text>
+        <text x="282" y="218" fontSize="16" fill="#E7B65C" opacity=".7" aria-hidden="true">♪</text>
       </svg>
     </div>
   );
@@ -23,7 +34,7 @@ export function TitleSlide({ s }) {
 
 export function TextSlide({ s }) {
   return <div className="sl-text"><Head s={s} /><div className="sl-body">{s.content.map((t) => <p key={t}>{t}</p>)}</div>
-    {s.points?.length > 0 && <ul>{s.points.map((p) => <li key={p}>{p}</li>)}</ul>}<Note s={s} /></div>;
+    {s.points?.length > 0 && <ul className="sl-points">{s.points.map((p) => <li key={p}>{p}</li>)}</ul>}<Note s={s} /></div>;
 }
 
 export function TimelineSlide({ s }) {
@@ -42,7 +53,7 @@ export function TimelineSlide({ s }) {
 export function GridSlide({ s }) {
   return (
     <div><Head s={s} />
-      {s.items?.length ? <div className="sl-grid">{s.items.map((it, i) => <div className="sl-card" key={i}>{it.badge && <span className="sl-badge">{it.badge}</span>}{it.title && <h3>{it.title}</h3>}<p>{it.text}</p></div>)}</div>
+      {s.items?.length ? <div className={'sl-grid' + (s.variant ? ' ' + s.variant : '')}>{s.items.map((it, i) => <div className="sl-card" key={i}>{it.badge && <span className="sl-badge">{it.badge}</span>}{it.title && <h3>{it.title}</h3>}<p>{it.text}</p></div>)}</div>
         : <div className="sl-card dashed"><p>{s.note}</p></div>}
       <Note s={s} />
     </div>

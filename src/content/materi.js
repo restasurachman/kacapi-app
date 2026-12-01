@@ -1,4 +1,3 @@
-
 // Seluruh teks tab ada di sini. Ganti isi sesuai bahan ajar/dosen tanpa menyentuh komponen.
 export const DRAF = '';
 
@@ -15,7 +14,7 @@ export const overview = {
     'Membantu pengguna mengenali posisi nada dan susunan 20 senar melalui tampilan visual.',
     'Menjadi media pendukung dalam proses pembelajaran karawitan Sunda.'
   ],
-  kacapi: 'Kacapi siter merupakan alat musik petik tradisional Sunda yang memiliki bentuk badan berupa kotak resonator dan dilengkapi deretan senar. Bunyi dihasilkan melalui getaran senar ketika dipetik menggunakan jari. Dalam simulasi Virtual Kacapi 20, instrumen ini direpresentasikan dengan 20 senar yang mencakup wilayah nada Da1 sampai La4.',
+  kacapi: 'Kacapi adalah alat musik petik tradisional khas masyarakat Sunda dari Jawa Barat. Yuk, kenali pengertian, sejarah, fungsi, dan karakteristiknya.',
   fitur: [
     ['m2', 'Anatomi 3D', 'Kenali bagian-bagian kacapi melalui model tiga dimensi dan pelajari fungsi setiap komponennya.'],
     ['m3', 'Teknik permainan', 'Pelajari tiga teknik penjarian dan tiga pola iringan dalam permainan kacapi Kawih Wanda Anyar.'],
@@ -24,15 +23,31 @@ export const overview = {
 };
 
 export const materi1 = {
-  pengertian: 'Kacapi siter merupakan instrumen musik petik Sunda yang menghasilkan bunyi dari getaran senar. Getaran tersebut terjadi ketika senar dipetik dan diperkuat oleh badan kacapi yang berfungsi sebagai resonator.',
-  karakteristik: [
-    'Permainan kacapi dilakukan dengan memetik senar menggunakan jari kedua tangan.',
-    'Setiap senar memiliki nada tertentu yang dipengaruhi oleh panjang bentangan senar dan proses penyetelannya.',
-    'Bagian senar yang dapat bergetar berada di antara dua tumpuan, yaitu tumpang sari dan inang.',
-    'Getaran senar menghasilkan bunyi yang kemudian diperkuat oleh kotak resonator.'
+  // A. Pengertian Kacapi: kalimat pembuka + poin-poin penting.
+  pengertian: 'Kacapi merupakan alat musik tradisional khas masyarakat Sunda yang berasal dari Jawa Barat.',
+  pengertianPoin: [
+    'Termasuk alat musik petik atau alat musik berdawai.',
+    'Badan kacapi umumnya terbuat dari kayu, sedangkan dawainya terbuat dari logam.',
+    'Dimainkan dengan cara dipetik atau dijentik menggunakan jari tangan.',
+    'Menggunakan sistem nada pentatonik, yaitu lima nada pokok dalam satu oktaf.'
   ],
-  jumlahSenar: { total: 20, tinggi: '01 sampai 12 (terpendek ke panjang)', bass: '13 sampai 20' },
-  fungsi: 'Fungsi kacapi dalam pembelajaran karawitan Sunda: [isi dari bahan ajar/dosen].',
+  // C. Fungsi Kacapi: lima fungsi utama (judul + penjelasan).
+  fungsi: [
+    { title: 'Pengiring vokal', text: 'Mengiringi penyanyi dalam membawakan lagu-lagu Sunda.' },
+    { title: 'Pembawa melodi', text: 'Memainkan rangkaian nada utama dalam sebuah lagu.' },
+    { title: 'Pengiring instrumen lain', text: 'Berkolaborasi dengan suling, rebab, tarawangsa, dan alat musik lainnya.' },
+    { title: 'Sarana hiburan', text: 'Digunakan sebagai hiburan dalam kehidupan masyarakat.' },
+    { title: 'Sarana upacara adat', text: 'Digunakan dalam beberapa kegiatan adat, khususnya upacara yang berkaitan dengan pertanian dan padi.' }
+  ],
+  // D. Karakteristik Kacapi.
+  karakteristik: [
+    'Memiliki bentuk badan yang menyerupai perahu atau kotak persegi, tergantung jenisnya.',
+    'Terbuat dari bahan kayu dan memiliki dawai dari logam.',
+    'Dimainkan dengan cara dipetik atau dijentik.',
+    'Menggunakan laras atau sistem nada dalam karawitan Sunda.',
+    'Menghasilkan suara yang khas, lembut, dan merdu.',
+    'Memiliki beberapa jenis, seperti Kacapi Indung, Kacapi Rincik, Kacapi Siter, dan Kacapi Jentreng.'
+  ],
 };
 
 // part: id dipakai AnatomyViewer. markerNote tampil bila bagian belum punya mesh di model.
@@ -228,4 +243,11 @@ export const kodePenjarian = {
   demo: [{ jenis: 'foto', src: '/teknik/pola-jari.png', keterangan: 'Gambar 7. Visualisasi pembagian kode jari.' }],
 };
 
-export const sejarah = 'Sejarah singkat kacapi Sunda: [isi dari bahan ajar/dosen dengan sumber]. Belum ada materi sejarah yang diberikan.';
+// B. Sejarah Singkat: dibaca slide timeline ({ when, title, text }).
+export const sejarah = [
+  { when: 'Sejak lama', title: 'Dikenal masyarakat Sunda', text: 'Kacapi merupakan salah satu alat musik tradisional yang sudah lama dikenal dalam kehidupan masyarakat Sunda.' },
+  { when: 'Asal-usul', title: 'Belum diketahui pasti', text: 'Asal-usul kemunculan kacapi belum diketahui secara pasti karena belum ditemukan bukti sejarah yang benar-benar jelas.' },
+  { when: '1518 M', title: 'Naskah Sanghyang Siksakandang Karesian', text: 'Salah satu sumber sejarah yang berkaitan dengan seni pantun Sunda adalah naskah Sanghyang Siksakandang Karesian tahun 1518 M.' },
+  { when: 'Perkembangan', title: 'Pantun dan Tembang Sunda Cianjuran', text: 'Kacapi digunakan untuk mengiringi seni pantun dan kemudian berkembang dalam kesenian Tembang Sunda Cianjuran.' },
+  { when: 'Sekitar 1960-an', title: 'Kacapi Siter dipopulerkan', text: 'Kacapi Siter semakin dikenal luas setelah dipopulerkan oleh Koko Koswara atau Mang Koko melalui karya-karya Kawih Wanda Anyar.' }
+];
