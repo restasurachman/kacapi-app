@@ -1,9 +1,7 @@
 import { useState } from 'react';
 import AnatomyViewer from '../scene/AnatomyViewer.jsx';
-import { anatomi, teknik, kodePenjarian as kp, DRAF } from '../content/materi.js';
+import { anatomi, konsepKWA, teknikPenjarian, polaIringan, kodePenjarian as kp, DRAF, SUMBER_TEKNIK } from '../content/materi.js';
 import { Link } from '../router.jsx';
-import { cacarakanData as cd } from '../data/cacarakan.js';
-import { parseBarString } from '../core/notation.js';
 
 export { default as Intro } from './Intro.jsx'; // halaman Pengenalan kini berupa presentasi slide (lihat Intro.jsx)
 
@@ -41,54 +39,78 @@ function Penjarian() {
     </>
   );
 }
-const ROWN = { 'B.b': 'telunjuk tangan kiri', 'A.b': 'telunjuk tangan kanan' };
-const Dots = ({ n }) => <>{Array.from({ length: n }, (_, d) => <u key={d}>•</u>)}</>;
-const Sym = ({ t }) => <span className="ntn"><i><Dots n={t.dotsAbove} /></i>{t.number}<i className="bw"><Dots n={t.dotsBelow} /></i><small>{t.stringNumber ?? ''}</small></span>;
-function Group({ g }) { // satu ketuk; garis di atas = dibagi sama; garis ganda = bobot berbeda (mis. 1/2 + 1/4 + 1/4)
-  const mixed = new Set(g.map((t) => t.weight)).size > 1, min = Math.min(...g.map((t) => t.weight));
-  if (g.length === 1) return <span className="ngr one"><Sym t={g[0]} /></span>;
-  return <span className="ngr">{mixed ? <>{g.filter((t) => t.weight > min).map((t, i) => <Sym key={i} t={t} />)}<span className="nsub">{g.filter((t) => t.weight === min).map((t, i) => <Sym key={i} t={t} />)}</span></> : g.map((t, i) => <Sym key={i} t={t} />)}</span>;
+function Demo({ item, nama }) { // satu foto, video, atau video YouTube
+  const [gagal, setGagal] = useState(false), cap = item.keterangan;
+  let isi;
+  if (item.jenis === 'youtube') isi = <iframe className="demo-yt" src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(item.id)}`} title={cap || `Video ${nama}`} loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />;
+  else if (gagal) isi = <div className="slot">File tidak dapat dimuat: {item.src}</div>;
+  else if (item.jenis === 'video') isi = <video src={item.src} poster={item.poster} controls playsInline preload="metadata" onError={() => setGagal(true)} />;
+  else isi = <img src={item.src} alt={cap || `Foto teknik ${nama}`} loading="lazy" onError={() => setGagal(true)} />;
+  return <figure className="demo">{isi}{cap && <figcaption>{cap}</figcaption>}</figure>;
 }
-const Bar = ({ str }) => <div className="nts">{parseBarString(str).map((g, i) => <Group key={i} g={g} />)}</div>;
-function Cacarakan() {
-  const [k, setK] = useState(0), p = cd.daftar[k];
+const DemoList = ({ items, nama }) => (items?.length ? <div className="demos">{items.map((d) => <Demo key={nama + (d.src || d.id)} item={d} nama={nama} />)}</div> : <div className="slot">Foto atau video demonstrasi belum tersedia.</div>);
+
+const ITEMS = [
+  { id: 'konsep', nama: 'Konsep dasar', tipe: 'konsep' },
+  ...teknikPenjarian.map((x) => ({ ...x, tipe: 'teknik', grup: 'Teknik penjarian' })),
+  ...polaIringan.map((x) => ({ ...x, tipe: 'pola', grup: 'Pola iringan' })),
+  { id: 'kode', nama: 'Pola penjarian', tipe: 'kode', grup: 'Kode tangan dan jari' },
+];
+const Baris = ({ judul, children }) => (children ? <><h3>{judul}</h3>{children}</> : null);
+const Daftar = ({ items, ol }) => { const L = ol ? 'ol' : 'ul'; return <L>{items.map((x) => <li key={x}>{x}</li>)}</L>; };
+
+function Konsep() {
   return (
     <>
-      <span className="chip">Transkripsi dari diktat, belum divalidasi</span>
-      <div className="parts" role="group" aria-label="Pilih cacarakan">{cd.daftar.map((x, i) => <button key={x.id} aria-pressed={k === i} onClick={() => setK(i)}>{i + 1}</button>)}</div>
-      <p>Angka besar dengan titik = notasi. Angka kecil di bawahnya = nomor senar (tanpa titik 6–10, satu titik atas 11–15, dua titik atas 16–20, titik bawah 1–5). Garis di atas angka = satu ketuk dibagi sama; garis ganda = pembagian 1/2 + 1/4 + 1/4. Tempo dan teknik petikan belum ditetapkan.</p>
-      {p.catatan && <p className="note">{p.catatan}</p>}
-      <h3>{p.judul}</h3>
-      {p.sistem.map((sys, si) => (
-        <div className="ntg" key={si}>
-          {['B.b', 'A.b'].map((row) => (
-            <div className="ntr" key={row}>
-              <span className="ntl"><b>{row}</b><small>{ROWN[row]}</small></span>
-              <div className="ntb">{si === 0 && p.anakrusis && <div className="nts pick"><Group g={parseBarString(p.anakrusis[row])[0]} /></div>}{sys[row].map((str, i) => <Bar key={i} str={str} />)}</div>
-            </div>))}
-        </div>))}
+      <p>{konsepKWA.pengantar}</p><p>{konsepKWA.pembeda}</p>
+      <h3>Teknik penjarian</h3><p>{konsepKWA.istilahTeknik}</p>
+      <h3>Pola iringan</h3><p>{konsepKWA.istilahPola}</p>
     </>
   );
 }
-const Fld = ({ v }) => (v ? <p>{v}</p> : <p className="empty">Belum diisi. Sumber: bahan ajar atau dosen.</p>);
+function Teknik({ t }) {
+  return (
+    <>
+      <Baris judul="Arti istilah"><p>{t.istilah}</p></Baris>
+      <Baris judul="Bagian jari yang menyentuh senar"><p>{t.bagianJari}</p></Baris>
+      <Baris judul="Cara memainkan"><Daftar ol items={t.langkah} /></Baris>
+      {t.catatan && <p className="note">{t.catatan}</p>}
+      <h3>Ilustrasi</h3><DemoList items={t.demo} nama={t.nama} />
+    </>
+  );
+}
+function Pola({ t }) {
+  return (
+    <>
+      <Baris judul="Arti istilah"><p>{t.istilah}</p></Baris>
+      <Baris judul="Tangan yang dipakai"><p>{t.tangan}</p></Baris>
+      <Baris judul="Cara memainkan"><Daftar items={t.cara} /></Baris>
+      {t.teknikJari && <Baris judul="Teknik penjarian"><p>{t.teknikJari}</p></Baris>}
+      {t.catatan && <p className="note">{t.catatan}</p>}
+      <h3>Ilustrasi</h3><DemoList items={t.demo} nama={t.nama} />
+    </>
+  );
+}
 
 export function Technique() {
-  const items = [{ nama: 'Pola penjarian', k: true }, { nama: 'Notasi Cacarakan', n: true }, ...teknik], [i, setI] = useState(0), t = items[i];
+  const [i, setI] = useState(0), t = ITEMS[i];
   return (
     <div className="wrap">
       <h1>Teknik Memainkan Kacapi</h1><span className="chip">{DRAF}</span>
       <div className="side" style={{ marginTop: 20 }}>
-        <nav aria-label="Materi">{items.map((x, k) => <button key={x.nama} aria-current={k === i} onClick={() => setI(k)}>{x.nama}</button>)}</nav>
+        <nav aria-label="Materi">{ITEMS.map((x, k) => (
+          <span key={x.id} style={{ display: 'contents' }}>
+            {x.grup && x.grup !== ITEMS[k - 1]?.grup && <small className="gh">{x.grup}</small>}
+            <button aria-current={k === i} onClick={() => setI(k)}>{x.nama}</button>
+          </span>
+        ))}</nav>
         <div className="card"><h2>{t.nama}</h2>
-          {t.k ? <Penjarian /> : t.n ? <Cacarakan /> : <>
-            <h3>Deskripsi</h3><Fld v={t.deskripsi} /><h3>Posisi jari</h3><Fld v={t.posisiJari} />
-            <h3>Gambar atau video demonstrasi</h3>
-            {t.media ? <video src={t.media} controls style={{ maxWidth: '100%', borderRadius: 12 }} /> : t.ilustrasi ? <img src={t.ilustrasi} alt={t.nama} style={{ maxWidth: '100%' }} /> : <div className="slot">Aset belum tersedia</div>}
-          </>}
+          {t.tipe === 'konsep' ? <Konsep /> : t.tipe === 'teknik' ? <Teknik t={t} /> : t.tipe === 'pola' ? <Pola t={t} /> : <Penjarian />}
           <div className="btns" style={{ justifyContent: 'space-between' }}>
             <button className="btn out" disabled={i === 0} onClick={() => setI(i - 1)}>Sebelumnya</button>
-            {i < items.length - 1 ? <button className="btn" onClick={() => setI(i + 1)}>Selanjutnya</button> : <Link to="praktik" className="btn gold">Coba di Praktik</Link>}
+            {i < ITEMS.length - 1 ? <button className="btn" onClick={() => setI(i + 1)}>Selanjutnya</button> : <Link to="praktik" className="btn gold">Coba di Praktik</Link>}
           </div>
+          <p className="muted" style={{ fontSize: 13, marginTop: 16 }}>{SUMBER_TEKNIK}</p>
         </div>
       </div>
     </div>
