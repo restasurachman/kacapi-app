@@ -3,7 +3,7 @@ import { AuthProvider, useAuth } from './auth.jsx';
 import { usePath, go } from './router.jsx';
 import { Navbar, Footer } from './components/Layout.jsx';
 import Home from './pages/Home.jsx';
-import { Login, Register, Reset } from './pages/auth.jsx';
+import { Login, Register, Reset } from './pages/Auth.jsx';
 import { Intro, Anatomy, Technique } from './pages/Learn.jsx';
 import Practice from './pages/Practice.jsx';
 import { Team, Profile } from './pages/Extra.jsx';
