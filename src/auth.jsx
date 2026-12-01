@@ -10,8 +10,9 @@ const backend = env.VITE_SUPABASE_URL && env.VITE_SUPABASE_ANON_KEY
   : createLocal();
 
 // Tautan dari email (konfirmasi/pemulihan) mendarat di URL#access_token=...; ambil sebelum router membaca hash.
-const boot = backend.acceptHash?.(location.hash) || null;
-if (boot) history.replaceState(null, '', location.pathname + location.search + '#/' + (boot.type === 'recovery' ? 'reset' : ''));
+let boot = null;
+try { boot = backend.acceptHash?.(location.hash) || null; } catch { boot = null; }
+if (boot) history.replaceState(null, '', location.pathname + location.search + '#/' + (boot.type === 'recovery' && !boot.error ? 'reset' : ''));
 
 export const useAuth = () => useContext(Ctx);
 const msg = (e) => e?.message || 'Terjadi kesalahan. Coba lagi.';
