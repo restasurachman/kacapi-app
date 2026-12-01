@@ -31,7 +31,8 @@ export function translate(d, status) {
   if (/invalid login/i.test(m)) return MAP.invalid_credentials;
   if (status === 429) return RATE;
   if (status === 401 || status === 403) return EXPIRED;
-  return 'Terjadi kesalahan pada server. Coba lagi.';
+  // Galat tak dikenal: sertakan kode dan pesan server agar penyebabnya bisa dilacak.
+  return `Terjadi kesalahan pada server (${[status, typeof code === 'string' && code].filter(Boolean).join(': ')}).${m ? ' ' + m.slice(0, 140) : ''}`;
 }
 
 const SK = 'vk20.sess';

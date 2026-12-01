@@ -122,6 +122,7 @@ const mk = (srv, extra = {}) => { const local = store(), session = store(); retu
 // tanpa sesi
 { const { b } = mk(fakeServer()); await assert.rejects(b.history(), /Sesi berakhir/); assert.equal(await b.restore(), null); ok('tanpa sesi: riwayat ditolak'); }
 assert.match(translate({}, 429), /Terlalu banyak/);
+assert.match(translate({ error_code: 'unexpected_failure', msg: 'Error sending confirmation email' }, 500), /500: unexpected_failure.*Error sending confirmation email/);
 
 // ---- cadangan lokal ----
 {

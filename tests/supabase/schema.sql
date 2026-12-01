@@ -15,12 +15,21 @@ drop policy if exists "profil sendiri (baca)" on public.profiles;
 create policy "profil sendiri (baca)" on public.profiles for select using (auth.uid() = id);
 
 -- Saat akun dibuat, salin username/nama dari data pendaftaran.
--- Username ganda membuat pendaftaran gagal; aplikasi menampilkannya sebagai "Username sudah dipakai."
+-- Dari aplikasi: username ganda membuat pendaftaran gagal ("Username sudah dipakai.").
+-- Dari dashboard (tanpa username): dibuat otomatis dari email agar pembuatan akun tidak gagal.
 create or replace function public.handle_new_user() returns trigger
 language plpgsql security definer set search_path = public as $$
+declare u text := nullif(trim(new.raw_user_meta_data->>'username'), '');
 begin
+  -- Akun yang dibuat dari dashboard tidak membawa username: buat dari email (tambah akhiran bila sudah dipakai).
+  if u is null then
+    u := coalesce(nullif(split_part(coalesce(new.email, ''), '@', 1), ''), 'user');
+    if exists (select 1 from public.profiles where lower(username) = lower(u)) then
+      u := u || '_' || substr(replace(new.id::text, '-', ''), 1, 6);
+    end if;
+  end if;
   insert into public.profiles (id, username, name, email)
-  values (new.id, new.raw_user_meta_data->>'username', coalesce(new.raw_user_meta_data->>'name', ''), new.email);
+  values (new.id, u, coalesce(new.raw_user_meta_data->>'name', ''), new.email);
   return new;
 end $$;
 drop trigger if exists on_auth_user_created on auth.users;
