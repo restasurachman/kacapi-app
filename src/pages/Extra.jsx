@@ -20,7 +20,7 @@ export function Team() {
           <span className="tn">{t.nama}</span><span className="chip">{t.peran}</span><span className="muted" style={{ marginTop: 10 }}>{t.deskripsi}</span>
         </button>))}</div>
       <h2 style={{ marginTop: 40 }}>Tentang Kami</h2>
-      <p style={{ maxWidth: '68ch' }}>Proyek ini menyediakan materi pengenalan, anatomi 3D, teknik, dan simulasi latihan kacapi 20 senar dengan suara dari rekaman senar kacapi asli.</p>
+      <p style={{ maxWidth: '68ch' }}>Proyek ini menyediakan materi pengenalan, organologi, teknik, dan simulasi latihan kacapi senar dengan suara dari rekaman senar kacapi asli.</p>
       {m && <TeamModal m={m} onClose={() => setId(null)} />}
     </div>
   );

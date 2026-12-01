@@ -25,7 +25,7 @@ export function Navbar() {
           <button aria-expanded={dd} onClick={() => setDd(!dd)} onMouseEnter={() => setDd(true)}>Tentang Kacapi ▾</button>
           {dd && <div className="menu" onClick={() => { setDd(false); setOpen(false); }}><Link to="pengenalan">Pengenalan Instrumen Kacapi</Link><Link to="anatomi">Anatomi Kacapi</Link></div>}
         </div>
-        <A to="teknik">Teknik</A><A to="praktik">Praktik</A><A to="tim">Profil Tim</A>
+        <A to="teknik">Teknik</A><A to="praktik">Praktik</A><A to="tim">Tim</A>
         <span style={{ flex: 1 }} />
         {user ? <A to="profil">Profil Akun ({user.username})</A> : <Link to="login" className="btn sm" onClick={() => setOpen(false)}>Masuk</Link>}
       </nav>

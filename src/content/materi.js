@@ -1,120 +1,231 @@
+
 // Seluruh teks tab ada di sini. Ganti isi sesuai bahan ajar/dosen tanpa menyentuh komponen.
-export const DRAF = 'Draf materi, menunggu validasi dosen.';
+export const DRAF = '';
 
 export const overview = {
-  deskripsi: 'Virtual Kacapi 20 adalah website pembelajaran dan simulasi kacapi siter Sunda 20 senar. Pengguna belajar bagian instrumen, teknik, dan pola penjarian, lalu mencobanya langsung pada kacapi 3D yang bersuara.',
-  latar: 'Belajar kacapi umumnya membutuhkan instrumen asli dan pendamping. Simulasi berbasis web memungkinkan mahasiswa berlatih mengenali senar, nada, dan penjarian di perangkat sendiri, di komputer maupun ponsel.',
-  tujuan: ['Mengenalkan kacapi siter, bagian-bagiannya, dan fungsinya.', 'Menjelaskan teknik permainan dan kode penjarian dua tangan.', 'Menyediakan tempat berlatih dengan suara dari rekaman senar kacapi asli.'],
-  manfaat: ['Berlatih tanpa instrumen fisik.', 'Memahami letak nada dan susunan 20 senar secara visual.', 'Menjadi pendamping bahan ajar karawitan Sunda.'],
-  kacapi: 'Kacapi siter adalah alat musik petik Sunda berbentuk kotak resonator dengan deretan senar yang dipetik dengan jari. Pada simulasi ini ada 20 senar, dari nada Da1 sampai La4.',
+  deskripsi: 'Virtual Kacapi 20 merupakan website pembelajaran sekaligus simulasi instrumen kacapi siter Sunda yang memiliki 20 senar. Melalui website ini, pengguna dapat mempelajari bagian-bagian kacapi, mengenal teknik penjarian, dan memahami pola iringan. Materi tersebut juga dilengkapi dengan simulasi kacapi 3D yang dapat dimainkan dan menghasilkan bunyi.',
+  latar: 'Pembelajaran kacapi biasanya dilakukan dengan menggunakan instrumen secara langsung dan membutuhkan pendampingan. Melalui simulasi berbasis web, mahasiswa dapat mempelajari letak senar, susunan nada, serta teknik penjarian secara mandiri. Website ini dapat diakses melalui komputer maupun ponsel sehingga kegiatan belajar dan latihan menjadi lebih fleksibel.',
+  tujuan: [
+    'Memperkenalkan instrumen kacapi siter beserta bagian-bagian dan fungsi setiap komponennya.',
+    'Memberikan pemahaman mengenai teknik penjarian dan pola iringan dalam permainan kacapi Kawih Wanda Anyar.',
+    'Menyediakan media latihan interaktif dengan memanfaatkan suara hasil rekaman senar kacapi asli.'
+  ],
+  manfaat: [
+    'Memberikan kesempatan untuk berlatih tanpa harus selalu menggunakan instrumen kacapi secara langsung.',
+    'Membantu pengguna mengenali posisi nada dan susunan 20 senar melalui tampilan visual.',
+    'Menjadi media pendukung dalam proses pembelajaran karawitan Sunda.'
+  ],
+  kacapi: 'Kacapi siter merupakan alat musik petik tradisional Sunda yang memiliki bentuk badan berupa kotak resonator dan dilengkapi deretan senar. Bunyi dihasilkan melalui getaran senar ketika dipetik menggunakan jari. Dalam simulasi Virtual Kacapi 20, instrumen ini direpresentasikan dengan 20 senar yang mencakup wilayah nada Da1 sampai La4.',
   fitur: [
-    ['m2', 'Anatomi 3D', 'Pilih bagian kacapi dan baca fungsinya.'],
-    ['m3', 'Teknik permainan', 'Tiga teknik penjarian dan tiga pola iringan kacapi Kawih Wanda Anyar.'],
-    ['m4', 'Pola penjarian', 'Kode tangan dan jari, lengkap dengan penerjemah kode.'],
-    ['m5', 'Kacapi virtual', 'Main lewat mouse, keyboard, atau sentuhan; ada roll nada dan contoh pola.'],
+    ['m2', 'Anatomi 3D', 'Kenali bagian-bagian kacapi melalui model tiga dimensi dan pelajari fungsi setiap komponennya.'],
+    ['m3', 'Teknik permainan', 'Pelajari tiga teknik penjarian dan tiga pola iringan dalam permainan kacapi Kawih Wanda Anyar.'],
+    ['m5', 'Kacapi virtual', 'Mainkan senar menggunakan mouse, keyboard, atau layar sentuh. Tersedia juga tampilan roll nada dan contoh pola permainan.'],
   ],
 };
 
 export const materi1 = {
-  pengertian: 'Kacapi siter adalah instrumen petik Sunda yang bunyinya berasal dari senar yang bergetar di atas kotak resonator.',
-  karakteristik: ['Senar dipetik dengan jari kedua tangan.', 'Tiap senar bernada tetap, ditentukan oleh panjang bentang dan penyetelan.', 'Bentang senar dibatasi tumpang sari di satu sisi dan inang di sisi lain.', 'Bunyi diperkuat oleh kotak resonator.'],
+  pengertian: 'Kacapi siter merupakan instrumen musik petik Sunda yang menghasilkan bunyi dari getaran senar. Getaran tersebut terjadi ketika senar dipetik dan diperkuat oleh badan kacapi yang berfungsi sebagai resonator.',
+  karakteristik: [
+    'Permainan kacapi dilakukan dengan memetik senar menggunakan jari kedua tangan.',
+    'Setiap senar memiliki nada tertentu yang dipengaruhi oleh panjang bentangan senar dan proses penyetelannya.',
+    'Bagian senar yang dapat bergetar berada di antara dua tumpuan, yaitu tumpang sari dan inang.',
+    'Getaran senar menghasilkan bunyi yang kemudian diperkuat oleh kotak resonator.'
+  ],
   jumlahSenar: { total: 20, tinggi: '01 sampai 12 (terpendek ke panjang)', bass: '13 sampai 20' },
   fungsi: 'Fungsi kacapi dalam pembelajaran karawitan Sunda: [isi dari bahan ajar/dosen].',
 };
 
 // part: id dipakai AnatomyViewer. markerNote tampil bila bagian belum punya mesh di model.
 export const anatomi = [
-  { id: 'resonator', nama: 'Resonator', fungsi: 'Kotak kayu berongga yang memperkuat getaran senar menjadi bunyi, sekaligus badan tempat komponen lain dipasang.' },
-  { id: 'bottomhole', nama: 'Bottom Hole (lubang resonator)', fungsi: 'Lubang pada pelat bawah badan resonator (tampak pada diagram dimensi kacapi siter). Fungsi: [isi dari bahan ajar/dosen].', markerNote: 'Bentuk dan posisi diperkirakan dari diagram dimensi. File model tidak diubah; lihat dari bawah.' },
-  { id: 'dawai', nama: 'Dawai (senar)', fungsi: 'Sumber bunyi. Ada 20 senar; hanya bagian di antara tumpang sari dan inang yang bergetar.' },
-  { id: 'pureut', nama: 'Pureut', fungsi: 'Pasak penyetel di ujung kacapi tempat senar dikaitkan dan dikencangkan atau dikendurkan untuk mengatur nada.' },
-  { id: 'tumpangsari', nama: 'Tumpang Sari', fungsi: 'Tumpuan panjang di sisi kanan pemain yang menjadi batas getar senar.', markerNote: 'Penanda posisi (tidak ada mesh terpisah di model).' },
-  { id: 'inang', nama: 'Inang', fungsi: 'Tumpuan kecil berbentuk anak catur, satu per senar, di sisi kiri pemain. Menjadi batas getar sisi lain.' },
-  { id: 'mataitik', nama: 'Mata Itik', fungsi: 'Bulatan pipih berderet pada papan atas, satu per senar. Fungsi: [isi dari bahan ajar/dosen].' },
-  { id: 'pakukecil', nama: 'Paku Kecil', fungsi: 'Fungsi: [isi dari bahan ajar/dosen].', markerNote: 'Posisi penanda sementara. Model belum punya paku kecil.' },
+  {
+    id: 'resonator',
+    nama: 'Resonator',
+    fungsi: 'Bagian badan kacapi yang berbentuk kotak kayu berongga. Komponen ini berfungsi memperkuat bunyi yang dihasilkan dari getaran senar sekaligus menjadi tempat pemasangan bagian-bagian instrumen lainnya.'
+  },
+  {
+    id: 'bottomhole',
+    nama: 'Bottom Hole (lubang resonator)',
+    fungsi: 'Merupakan lubang yang terdapat pada bagian pelat bawah badan resonator dan ditunjukkan dalam diagram dimensi kacapi siter. Fungsi: [isi dari bahan ajar/dosen].',
+    markerNote: 'Bentuk dan posisi diperkirakan dari diagram dimensi. File model tidak diubah; lihat dari bawah.'
+  },
+  {
+    id: 'dawai',
+    nama: 'Dawai (senar)',
+    fungsi: 'Dawai atau senar merupakan bagian yang menghasilkan bunyi ketika dipetik. Kacapi siter memiliki 20 senar, dengan bagian senar yang bergetar berada di antara tumpang sari dan inang.'
+  },
+  {
+    id: 'pureut',
+    nama: 'Pureut',
+    fungsi: 'Pureut merupakan pasak yang berada di ujung kacapi dan menjadi tempat mengaitkan senar. Bagian ini digunakan untuk mengatur kekencangan atau kelonggaran senar sehingga nada yang dihasilkan dapat disesuaikan.'
+  },
+  {
+    id: 'tumpangsari',
+    nama: 'Tumpang Sari',
+    fungsi: 'Tumpang sari merupakan bagian yang berfungsi sebagai tumpuan senar. Letaknya berada di sisi kanan pemain dan menjadi salah satu batas dari bagian senar yang dapat bergetar.',
+    markerNote: 'Penanda posisi (tidak ada mesh terpisah di model).'
+  },
+  {
+    id: 'inang',
+    nama: 'Inang',
+    fungsi: 'Inang merupakan tumpuan kecil yang bentuknya menyerupai anak catur. Bagian ini terdapat pada setiap senar di sisi kiri pemain dan berfungsi sebagai batas getar senar pada sisi lainnya.'
+  },
+  {
+    id: 'mataitik',
+    nama: 'Mata Itik',
+    fungsi: 'Mata itik merupakan bagian berbentuk bulatan pipih yang tersusun berderet pada papan bagian atas, dengan jumlah satu pada setiap senar. Fungsi: [isi dari bahan ajar/dosen].'
+  },
+  {
+    id: 'pakukecil',
+    nama: 'Paku Kecil',
+    fungsi: 'Fungsi: [isi dari bahan ajar/dosen].',
+    markerNote: 'Posisi penanda sementara. Model belum punya paku kecil.'
+  },
 ];
 
 // Sumber materi Teknik. Tampil di bawah halaman Teknik.
 export const SUMBER_TEKNIK = 'Sumber: Bahan Ajar Instrumen Petik Repertoar II, Kacapi Kawih Wanda Anyar, Materi I (Konsep Dasar Permainan Kacapi Kawih Wanda Anyar), Sofyan Triyana, M.Sn. Gambar: dari bahan ajar yang sama.';
 
 export const konsepKWA = {
-  pengantar: 'Kacapi Kawih Wanda Anyar (KWA) digagas oleh Koko Koswara (Mang Koko) pada tahun 1946 bersama kelompok Kanca Indihiang di Tasikmalaya. Repertoarnya terus bertambah dan bervariasi hingga tahun 1970-an menjadi masa jaya karya-karya Mang Koko yang dikenal sebagai wanda anyar (gaya baru), mencakup komposisi sekar gending kawih-kacapi maupun kawih-gamelan.',
-  pembeda: 'Teknik penjarian, pola iringan, dan struktur garap sajian kacapi KWA berbeda cukup jelas dari kacapi indung dalam Tembang Sunda Cianjuran dan kacapi Celempungan.',
-  istilahTeknik: 'Teknik penjarian adalah cara membunyikan kacapi dengan komposisi jari, posisi tangan, kekuatan petikan, serta bagian jari yang digunakan (daging, kuku depan, kuku belakang). Ada tiga teknik: toél, sintreuk, dan kait (koét).',
-  istilahPola: 'Pola iringan adalah rangkaian teknik penjarian dengan pembagian wilayah nada (pada senar) dan waktu yang berbeda, digabung menjadi pola yang tetap. Tiap jari punya kode tertentu saat memetik ke nada tujuan, berkaitan dengan harmoni yang ingin dibentuk. Ada tiga pola: beulit kacang, ranggeum, dan jambrét.',
+  pengantar: 'Kacapi Kawih Wanda Anyar (KWA) merupakan bentuk pengembangan permainan kacapi yang digagas oleh Koko Koswara atau yang dikenal dengan sebutan Mang Koko pada tahun 1946 bersama kelompok Kanca Indihiang di Tasikmalaya. Seiring perkembangannya, repertoar KWA semakin beragam hingga mencapai masa kejayaan karya-karya Mang Koko pada tahun 1970-an. Karya-karya tersebut dikenal dengan istilah wanda anyar yang berarti gaya baru, dengan bentuk komposisi antara lain sekar gending kawih-kacapi dan kawih-gamelan.',
+  pembeda: 'Permainan kacapi Kawih Wanda Anyar memiliki ciri tersendiri yang dapat dilihat dari penggunaan teknik penjarian, pola iringan, serta struktur garap sajiannya. Hal tersebut menjadi pembeda dengan permainan kacapi indung dalam Tembang Sunda Cianjuran maupun permainan kacapi Celempungan.',
+  istilahTeknik: 'Teknik penjarian merupakan cara memainkan kacapi melalui pengaturan penggunaan jari dan posisi tangan saat memetik senar. Pelaksanaannya juga memperhatikan kekuatan petikan serta bagian jari yang bersentuhan dengan senar, baik menggunakan daging jari, kuku bagian depan, maupun kuku bagian belakang. Dalam permainan kacapi Kawih Wanda Anyar terdapat tiga teknik penjarian, yaitu toél, sintreuk, dan kait (koét).',
+  istilahPola: 'Pola iringan merupakan susunan permainan yang menggabungkan teknik penjarian, pembagian wilayah nada atau senar, serta pengaturan waktu petikan ke dalam rangkaian tertentu. Setiap jari memiliki kode penggunaan untuk memainkan nada tujuan sesuai dengan susunan harmoni yang ingin dibentuk. Dalam materi ini terdapat tiga pola iringan, yaitu beulit kacang, ranggeum, dan jambrét.',
 };
 
 // Gambar ada di public/teknik/<id>/. Item demo: { jenis: 'foto'|'video'|'youtube', src|id, poster?, keterangan }.
 // Foto/video tambahan cukup ditambahkan ke daftar demo (lihat docs/media-teknik.md).
 export const teknikPenjarian = [
   {
-    id: 'toel', nama: 'Toél',
-    istilah: 'Diambil dari salah satu perlakuan jari dalam bahasa Sunda yang berarti "colek".',
-    bagianJari: 'Ujung jari bagian dalam (kulit).',
-    langkah: ['Sentuh senar.', 'Tarik senar.', 'Lepaskan senar; jari mengarah ke area dalam telapak tangan.'],
-    catatan: 'Pada dasarnya toél dan kait adalah teknik yang sama. Bedanya terletak pada bagian jari yang bersentuhan dengan senar (kulit atau kuku).',
-    demo: [{ jenis: 'foto', src: '/teknik/toel.png', keterangan: 'Gambar 1. Visualisasi teknik toél. Penanda hijau menunjukkan titik sentuh jari pada senar.' }],
+    id: 'toel',
+    nama: 'Toél',
+    istilah:
+      'Toél merupakan teknik memainkan kacapi dengan cara menyentuh dan memetik senar menggunakan ujung jari. Istilah ini berasal dari bahasa Sunda yang berarti colek, sesuai dengan gerakan jari ketika menyentuh senar untuk menghasilkan bunyi.',
+    bagianJari:
+      'Menggunakan bagian kulit pada ujung jari, terutama telunjuk tangan kiri.',
+    langkah: [
+      'Tempelkan ujung jari pada senar yang akan dimainkan.',
+      'Tarik senar menggunakan ujung jari hingga menghasilkan tegangan.',
+      'Lepaskan senar sehingga menghasilkan bunyi petikan. Setelah dilepaskan, arah gerakan jari menuju bagian dalam telapak tangan.',
+    ],
+    catatan:
+      'Teknik toél umumnya digunakan untuk memainkan melodi atau mengisi rangkaian nada dalam permainan kacapi.',
+    demo: [
+      {
+        jenis: 'foto',
+        src: '/teknik/toel.png',
+        keterangan:
+          'Gambar 1. Visualisasi teknik toél. Penanda hijau menunjukkan titik sentuh jari pada senar.',
+      },
+    ],
   },
+
   {
-    id: 'sintreuk', nama: 'Sintreuk',
-    istilah: 'Diambil dari salah satu perlakuan jari dalam bahasa Sunda yang berarti "sentil".',
-    bagianJari: 'Kuku jari bagian luar.',
-    langkah: ['Sentuh senar.', 'Dorong senar.', 'Lepaskan senar; jari mengarah ke area luar telapak tangan.'],
-    catatan: null,
-    demo: [{ jenis: 'foto', src: '/teknik/sintreuk.png', keterangan: 'Gambar 2. Visualisasi teknik sintreuk. Penanda hijau menunjukkan titik sentuh jari pada senar.' }],
+    id: 'sintreuk',
+    nama: 'Sintreuk',
+    istilah:
+      'Sintreuk merupakan teknik memainkan kacapi dengan cara menjentik atau menyentil senar menggunakan ujung kuku jari telunjuk. Istilah ini berasal dari bahasa Sunda yang berarti sentil, sesuai dengan gerakan jari saat membunyikan senar.',
+    bagianJari:
+      'Menggunakan bagian kuku pada jari telunjuk, khususnya sisi luar kuku. Teknik ini biasanya dilakukan menggunakan tangan kanan.',
+    langkah: [
+      'Sentuhkan bagian kuku jari telunjuk pada senar yang akan dimainkan.',
+      'Dorong senar menggunakan kuku hingga senar mengalami tegangan.',
+      'Lepaskan senar dengan gerakan menjentik sehingga menghasilkan bunyi petikan. Setelah dilepaskan, arah gerakan jari menuju bagian luar telapak tangan.',
+    ],
+    catatan:
+      'Teknik sintreuk menghasilkan karakter bunyi petikan yang jelas dan tegas. Gerakan menjentik perlu dilakukan dengan tepat agar bunyi yang dihasilkan terdengar bersih.',
+    demo: [
+      {
+        jenis: 'foto',
+        src: '/teknik/sintreuk.png',
+        keterangan:
+          'Gambar 2. Visualisasi teknik sintreuk. Penanda hijau menunjukkan titik sentuh jari pada senar.',
+      },
+    ],
   },
+
   {
-    id: 'kait', nama: 'Kait (koét)',
-    istilah: 'Istilah "kait" atau "koét" berarti "kait".',
-    bagianJari: 'Kuku jari bagian dalam.',
-    langkah: ['Sentuh senar.', 'Tarik senar.', 'Lepaskan senar; jari mengarah ke area dalam telapak tangan.'],
-    catatan: 'Pada dasarnya kait dan toél adalah teknik yang sama. Bedanya terletak pada bagian jari yang bersentuhan dengan senar (kuku atau kulit).',
-    demo: [{ jenis: 'foto', src: '/teknik/kait.png', keterangan: 'Gambar 3. Visualisasi teknik kait (koét). Penanda hijau menunjukkan titik sentuh jari pada senar.' }],
+    id: 'kait',
+    nama: 'Kait (koét)',
+    istilah:
+      'Kait atau koét merupakan teknik memainkan kacapi dengan cara mengait senar menggunakan ujung jari. Istilah koét dalam bahasa Sunda menggambarkan gerakan mengait atau menarik sesuatu, sesuai dengan cara jari menarik senar sebelum dilepaskan.',
+    bagianJari:
+      'Menggunakan bagian kuku pada sisi dalam jari.',
+    langkah: [
+      'Sentuhkan bagian kuku jari pada senar yang akan dimainkan.',
+      'Kait dan tarik senar menggunakan ujung jari hingga menghasilkan tegangan.',
+      'Lepaskan senar sehingga menghasilkan bunyi petikan. Setelah dilepaskan, arah gerakan jari menuju bagian dalam telapak tangan.',
+    ],
+    catatan:
+      'Teknik kait digunakan untuk menghasilkan petikan yang teratur dan jelas. Ketepatan posisi jari serta gerakan ketika mengait dan melepaskan senar perlu diperhatikan agar bunyi yang dihasilkan sesuai dengan kebutuhan permainan.',
+    demo: [
+      {
+        jenis: 'foto',
+        src: '/teknik/kait.png',
+        keterangan:
+          'Gambar 3. Visualisasi teknik kait (koét). Penanda hijau menunjukkan titik sentuh jari pada senar.',
+      },
+    ],
   },
 ];
 
 export const polaIringan = [
   {
     id: 'beulit-kacang', nama: 'Beulit kacang',
-    istilah: 'Mengacu pada bentuk akar kacang yang serabut dan saling melilit. Dipakai sebagai nama pola yang jari tangan kanan dan kirinya tampak saling melilit.',
-    tangan: 'Dua tangan, bersahutan.',
+    istilah: 'Nama beulit kacang diambil dari bentuk akar kacang yang memiliki serabut dan saling melilit. Istilah ini digunakan untuk menggambarkan pola permainan ketika gerakan jari tangan kanan dan kiri tampak saling bersilangan atau melilit satu sama lain.',
+    tangan: 'Menggunakan dua tangan yang memainkan senar secara bergantian atau bersahutan.',
     cara: [
-      'Tangan kiri memetik berurutan 3 senar, dengan jarak 1 senar di antara tiap jari.',
-      'Tangan kanan memetik berurutan 4 senar, dengan jarak 1 senar di antara tiap jari.',
-      'Jarak 1 senar pada tiap tangan adalah ruang untuk jari tangan yang lain, sehingga nada ditabuh bersahutan antara tangan kanan dan kiri.',
+      'Tangan kiri memainkan tiga senar secara berurutan. Setiap jari memiliki jarak satu senar dengan jari berikutnya.',
+      'Tangan kanan memainkan empat senar secara berurutan dengan jarak satu senar di antara setiap jari.',
+      'Ruang satu senar di antara jari digunakan oleh tangan yang lain. Dengan demikian, petikan tangan kanan dan kiri saling mengisi secara bergantian sehingga membentuk permainan yang bersahutan.'
     ],
-    teknikJari: 'Seluruh jari tangan kiri memakai teknik toél. Seluruh jari tangan kanan memakai teknik kait (koét).',
-    catatan: 'Dalam satu kenongan/goongan, tiap jari memetik hanya 1 senar. Pengecualian: ibu jari tangan kanan memetik 2 senar yang berbeda.',
+    teknikJari: 'Jari-jari tangan kiri menggunakan teknik toél, sedangkan jari-jari tangan kanan menggunakan teknik kait (koét).',
+    catatan: 'Dalam satu rangkaian kenongan atau goongan, setiap jari pada umumnya hanya memetik satu senar. Pengecualian terdapat pada ibu jari tangan kanan yang dapat memetik dua senar berbeda.',
     demo: [{ jenis: 'foto', src: '/teknik/beulit-kacang.png', keterangan: 'Gambar 4. Visualisasi penjarian pola iringan beulit kacang.' }],
   },
   {
     id: 'ranggeum', nama: 'Ranggeum',
-    istilah: 'Dari bahasa Sunda yang berarti menggenggam. Saat dimainkan, pola ini terlihat dan terasa seperti menggenggam sesuatu.',
-    tangan: 'Satu tangan (konvensional: tangan kanan).',
+    istilah: 'Ranggeum merupakan istilah dalam bahasa Sunda yang berarti menggenggam. Nama ini menggambarkan bentuk gerakan jari ketika memainkan pola iringan yang seolah-olah sedang menggenggam sesuatu.',
+    tangan: 'Menggunakan satu tangan, yang secara konvensional dimainkan oleh tangan kanan.',
     cara: [
-      'Senar dipetik bersahutan antara jari tengah dan ibu jari.',
-      'Setiap petikan ibu jari selalu disertai jari manis dan jari telunjuk yang ditabuh bergiliran.',
-      'Pola hanya berubah atau berhenti pada wilayah pancer/kenongan/goongan, lalu dilanjutkan dengan pola yang sama pada nada tujuan berikutnya.',
+      'Petikan dimainkan secara bergantian antara jari tengah dan ibu jari.',
+      'Setiap kali ibu jari melakukan petikan, jari manis dan telunjuk turut dimainkan secara bergantian.',
+      'Rangkaian pola dipertahankan dan hanya mengalami perubahan atau berhenti pada bagian pancer, kenongan, atau goongan. Setelah mencapai bagian tersebut, pola dilanjutkan kembali pada nada tujuan berikutnya.'
     ],
     teknikJari: null,
-    catatan: 'Pola ini pengembangan dari pola dijengkalan pada kacapi TSC, dengan pengembangan penggunaan jari dan nada sehingga membentuk harmoni 3 nada. Pada kenongan 5 (la) laras degung, swarantara yang dipakai selain kempyung, aduraras, dan gembyang adalah adumanis alit, yaitu nada 3 (na) dan 5 (la). Pada laras lain swarantaranya lebih beragam, misalnya kempyung alit antara nada 4 (ti) dan 1 (da) pada kenongan 4 (ti).',
+    catatan: 'Pola ranggeum merupakan pengembangan dari pola dijengkalan pada kacapi Tembang Sunda Cianjuran. Pengembangannya dilakukan melalui penggunaan jari dan nada yang lebih beragam sehingga menghasilkan susunan harmoni tiga nada atau lebih.',
     demo: [{ jenis: 'foto', src: '/teknik/ranggeum.png', keterangan: 'Gambar 5. Visualisasi penjarian pola iringan ranggeum.' }],
   },
   {
     id: 'jambret', nama: 'Jambrét',
-    istilah: 'Mengacu pada perlakuan jari-jari tangan yang seakan menjambret sesuatu.',
-    tangan: 'Satu tangan (konvensional: tangan kanan).',
-    cara: ['Senar dipetik dengan teknik kait secara bersama-sama, sehingga 2 sampai 4 nada dipetik dalam satu ritme yang sama.'],
-    teknikJari: 'Teknik kait.',
-    catatan: 'Biasa dipakai pada repertoar bertema nasionalisme, seperti Sabilulungan dan Karatagan Pahlawan.',
+    istilah: 'Istilah jambrét menggambarkan gerakan jari-jari tangan yang seolah-olah sedang menjambret atau mengambil sesuatu dengan cepat.',
+    tangan: 'Menggunakan satu tangan, yang secara konvensional dimainkan oleh tangan kanan.',
+    cara: [
+      'Beberapa senar dipetik secara bersamaan menggunakan teknik kait. Dalam satu kali petikan, dua sampai empat nada dapat dibunyikan dengan ritme yang sama.'
+    ],
+    teknikJari: 'Menggunakan teknik kait.',
+    catatan: 'Pola jambrét umumnya digunakan dalam repertoar yang mengangkat tema nasionalisme, di antaranya lagu Sabilulungan dan Karatagan Pahlawan.',
     demo: [{ jenis: 'foto', src: '/teknik/jambret.png', keterangan: 'Gambar 6. Visualisasi penjarian pola iringan jambrét.' }],
   },
 ];
 
 export const kodePenjarian = {
-  tangan: { A: 'Tangan kanan', B: 'Tangan kiri' },
-  jari: { a: 'Ibu jari', b: 'Telunjuk', c: 'Jari tengah', d: 'Jari manis', e: 'Kelingking' },
+  tangan: {
+    A: 'Tangan kanan',
+    B: 'Tangan kiri'
+  },
+  jari: {
+    a: 'Ibu jari',
+    b: 'Telunjuk',
+    c: 'Jari tengah',
+    d: 'Jari manis',
+    e: 'Kelingking'
+  },
+  
   contoh: ['Aa', 'Ab', 'Ba', 'Bb'],
+  // Gambar/dokumen untuk tab Pola penjarian. Taruh file di public/teknik/pola-penjarian/ lalu daftarkan di sini:
+  //   { jenis: 'foto', src: '/teknik/pola-penjarian/kode-jari.png', keterangan: 'Kode tangan dan jari' }
+  //   { jenis: 'dokumen', src: '/teknik/pola-penjarian/lembar-kode.pdf', keterangan: 'Lembar kode penjarian (PDF)' }
+  demo: [{ jenis: 'foto', src: '/teknik/pola-jari.png', keterangan: 'Gambar 7. Visualisasi pembagian kode jari.' }],
 };
 
 export const sejarah = 'Sejarah singkat kacapi Sunda: [isi dari bahan ajar/dosen dengan sumber]. Belum ada materi sejarah yang diberikan.';

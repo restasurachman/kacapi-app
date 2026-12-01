@@ -11,7 +11,7 @@ export function Anatomy() {
   const tog = (id) => { if (id === 'bottomhole' && sel !== id) look('bawah'); setSel((c) => (c === id ? null : id)); };
   return (
     <div className="wrap">
-      <h1>Anatomi Kacapi</h1><p className="muted">Putar dengan menggeser, perbesar dengan scroll atau cubit, lalu pilih bagian di model atau di daftar.</p>
+      <h1>Organologi Kacapi</h1><p className="muted">Putar dengan menggeser, perbesar dengan scroll atau cubit, lalu pilih bagian di model atau di daftar.</p>
       <div className="grid" style={{ gridTemplateColumns: 'minmax(0,1.6fr) minmax(0,1fr)' }}>
         <div className="view t"><AnatomyViewer sel={sel} onSelect={tog} resetKey={rk} view={view} /></div>
         <div>
@@ -32,10 +32,7 @@ function Penjarian() {
     <>
       <p>Kode penjarian: huruf besar untuk tangan, huruf kecil untuk jari.</p>
       <table><tbody>{[...Object.entries(kp.tangan), ...Object.entries(kp.jari)].map(([k, v]) => <tr key={k}><td>{k}</td><td>{v}</td></tr>)}</tbody></table>
-      <p style={{ marginTop: 12 }}>Contoh: {kp.contoh.map((c) => `${c} = ${decode(c)}`).join(', ')}.</p>
-      <h3>Baca urutan kode</h3>
-      <input className="sel" style={{ maxWidth: 360 }} value={txt} onChange={(e) => setTxt(e.target.value)} aria-label="Urutan kode" />
-      <ol>{txt.split(/[\s,]+/).filter(Boolean).map((t, i) => <li key={i}>{t}: {decode(t) || <span className="err">kode tidak dikenal</span>}</li>)}</ol>
+      <h2>Ilustrasi</h2><DemoList items={kp.demo} nama="Teknik penjarian" />
     </>
   );
 }
@@ -43,18 +40,19 @@ function Demo({ item, nama }) { // satu foto, video, atau video YouTube
   const [gagal, setGagal] = useState(false), cap = item.keterangan;
   let isi;
   if (item.jenis === 'youtube') isi = <iframe className="demo-yt" src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(item.id)}`} title={cap || `Video ${nama}`} loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />;
+  else if (item.jenis === 'dokumen') isi = <a className="btn out" href={item.src} target="_blank" rel="noopener noreferrer">{cap || 'Buka dokumen'}</a>;
   else if (gagal) isi = <div className="slot">File tidak dapat dimuat: {item.src}</div>;
   else if (item.jenis === 'video') isi = <video src={item.src} poster={item.poster} controls playsInline preload="metadata" onError={() => setGagal(true)} />;
   else isi = <img src={item.src} alt={cap || `Foto teknik ${nama}`} loading="lazy" onError={() => setGagal(true)} />;
-  return <figure className="demo">{isi}{cap && <figcaption>{cap}</figcaption>}</figure>;
+  return <figure className="demo">{isi}{cap && item.jenis !== 'dokumen' && <figcaption>{cap}</figcaption>}</figure>;
 }
 const DemoList = ({ items, nama }) => (items?.length ? <div className="demos">{items.map((d) => <Demo key={nama + (d.src || d.id)} item={d} nama={nama} />)}</div> : <div className="slot">Foto atau video demonstrasi belum tersedia.</div>);
 
 const ITEMS = [
   { id: 'konsep', nama: 'Konsep dasar', tipe: 'konsep' },
-  ...teknikPenjarian.map((x) => ({ ...x, tipe: 'teknik', grup: 'Teknik penjarian' })),
+  ...teknikPenjarian.map((x) => ({ ...x, tipe: 'teknik', grup: 'Teknik Penjarian' })),
   ...polaIringan.map((x) => ({ ...x, tipe: 'pola', grup: 'Pola iringan' })),
-  { id: 'kode', nama: 'Pola penjarian', tipe: 'kode', grup: 'Kode tangan dan jari' },
+  { id: 'kode', nama: 'Pola penjarian', tipe: 'kode', grup: 'kode Tangan & Jari' },
 ];
 const Baris = ({ judul, children }) => (children ? <><h3>{judul}</h3>{children}</> : null);
 const Daftar = ({ items, ol }) => { const L = ol ? 'ol' : 'ul'; return <L>{items.map((x) => <li key={x}>{x}</li>)}</L>; };

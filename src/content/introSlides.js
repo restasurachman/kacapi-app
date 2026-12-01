@@ -19,16 +19,5 @@ export function getIntroSlides() {
   { id: 'slide-03', type: 'timeline', title: 'Sejarah Singkat', items: [], note: sejarah, status: 'placeholder' },
   { id: 'slide-04', type: 'grid', title: 'Fungsi dalam Kesenian Sunda', items: [], note: m.fungsi, status: 'placeholder' },
   { id: 'slide-05', type: 'grid', title: 'Karakteristik Kacapi', items: m.karakteristik.map((text, i) => ({ badge: p2(i + 1), text })), status: 'draf' },
-  { id: 'slide-06', type: 'diagram', variant: 'strings', title: 'Kacapi 20 Senar', subtitle: 'Senar 01 terpendek sampai senar 20 terpanjang',
-    stats: [[cfg.strings.length, 'senar seluruhnya'], [hi.length, `nada tinggi (${span(hi)})`], [lo.length, `bass (${span(lo)})`]],
-    caption: 'Ilustrasi urutan panjang senar, bukan ukuran sebenarnya.', status: 'draf' },
-  { id: 'slide-07', type: 'comparison', title: 'Nada Tinggi dan Bass', subtitle: 'Dua kelompok senar pada kacapi 20 senar',
-    columns: [
-      { label: 'Nada tinggi', tone: 'hi', rows: [['Nomor senar', span(hi)], ['Jumlah', `${hi.length} senar`], ['Rentang nada', nada(hi)]] },
-      { label: 'Bass', tone: 'lo', rows: [['Nomor senar', span(lo)], ['Jumlah', `${lo.length} senar`], ['Rentang nada', nada(lo)]] },
-    ], caption: 'Data dari konfigurasi aplikasi dan rekaman sampel per senar. Penjelasan peran musikal menunggu bahan ajar.', status: 'draf' },
-  { id: 'slide-08', type: 'diagram', variant: 'parts', title: 'Bagian-bagian Kacapi', subtitle: 'Pilih bagian untuk melihat fungsinya',
-    caption: 'Skema perkiraan, bukan skala. Letak mata itik dan paku kecil belum divalidasi.', status: 'draf' },
-  { id: 'slide-09', type: 'interactive', title: 'Eksplorasi Anatomi Kacapi', subtitle: 'Putar model 3D dan pilih bagiannya', cta: { to: 'anatomi', label: 'Buka halaman Anatomi' }, status: 'draf' },
   ];
 }
