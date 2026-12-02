@@ -41,9 +41,9 @@ export const team = [
     profil: 'Bertanggung jawab dalam merancang, mengembangkan, dan mengimplementasikan website Virtual Kacapi sebagai media pengenalan instrumen musik petik Sunda, khususnya Kacapi Kawih Wanda Anyar.',
     latarBelakang: 'Memiliki ketertarikan pada penyajian informasi dan komunikasi visual sebagai sarana untuk memperkenalkan serta meningkatkan pemahaman terhadap budaya musik tradisional Sunda.',
     kontribusi: [
-      'Mendukung penyajian informasi secara visual dan komunikatif.',
-      'Mengembangkan konsep identitas visual program.',
-      'Memastikan informasi dapat disampaikan secara jelas dan menarik.'
+      'Mengembangkan struktur dan tampilan website.',
+      'mengimplementasikan fitur interaktif.',
+      'serta memastikan setiap halaman dapat berfungsi dengan baik dan memberikan pengalaman pengguna yang optimal.'
     ],
     foto: '/team/resta.jpg',
     sosial: [

@@ -1,0 +1,439 @@
+{
+ "versi": 1,
+ "permainan": "Cacarakan",
+ "pemetaanSenar": {
+  "keterangan": "senar = offset wilayah + angka; senar 1 tertinggi, 20 terendah (dari diagram)",
+  "tokenNotasi": {
+   "1": "tanpa titik = medium (5+n)",
+   "1'": "1 titik atas = low (10+n)",
+   "1''": "2 titik atas = lower (15+n)",
+   "1,": "titik bawah = high (n)",
+   "0": "diam satu ketuk"
+  },
+  "offset": {
+   "high": 0,
+   "medium": 5,
+   "low": 10,
+   "lower": 15
+  }
+ },
+ "aturanUmum": {
+  "birama": "4/4",
+  "simbolPerKetuk": 1,
+  "ruasPerBirama": 1,
+  "simbolPerRuas": 4,
+  "tempo": null,
+  "tekPetikan": null
+ },
+ "baris": {
+  "B.b": {
+   "jari": "telunjuk kiri",
+   "kode": "Bb"
+  },
+  "A.b": {
+   "jari": "telunjuk kanan",
+   "kode": "Ab"
+  }
+ },
+ "status": {
+  "sumber": "transkripsi dari gambar partitur (Cuplikan_layar_2026-11-25_100629.png)",
+  "divalidasi": false,
+  "belumDikonfirmasi": [
+   "hubunganBaris (usulan: bersamaan)",
+   "urutan baca antarkelompok (usulan: 1-4 atas ke bawah)",
+   "tempo",
+   "teknik petikan",
+   "tidak ada garis pembagian ketuk di gambar (asumsi 1 simbol = 1 ketuk)"
+  ]
+ },
+ "daftar": [
+  {
+   "id": "cacarakan-1",
+   "urutan": 1,
+   "judul": "Cacarakan 1",
+   "hubunganBaris": "bersamaan",
+   "kelompok": [
+    {
+     "kelompok": 1,
+     "B.b": [
+      [
+       {
+        "n": "0",
+        "senar": null,
+        "wilayah": null
+       },
+       {
+        "n": "1'",
+        "senar": 11,
+        "wilayah": "low"
+       },
+       {
+        "n": "2'",
+        "senar": 12,
+        "wilayah": "low"
+       },
+       {
+        "n": "3'",
+        "senar": 13,
+        "wilayah": "low"
+       }
+      ],
+      [
+       {
+        "n": "0",
+        "senar": null,
+        "wilayah": null
+       },
+       {
+        "n": "2'",
+        "senar": 12,
+        "wilayah": "low"
+       },
+       {
+        "n": "3'",
+        "senar": 13,
+        "wilayah": "low"
+       },
+       {
+        "n": "4'",
+        "senar": 14,
+        "wilayah": "low"
+       }
+      ]
+     ],
+     "A.b": [
+      [
+       {
+        "n": "0",
+        "senar": null,
+        "wilayah": null
+       },
+       {
+        "n": "1",
+        "senar": 6,
+        "wilayah": "medium"
+       },
+       {
+        "n": "2",
+        "senar": 7,
+        "wilayah": "medium"
+       },
+       {
+        "n": "3",
+        "senar": 8,
+        "wilayah": "medium"
+       }
+      ],
+      [
+       {
+        "n": "0",
+        "senar": null,
+        "wilayah": null
+       },
+       {
+        "n": "2",
+        "senar": 7,
+        "wilayah": "medium"
+       },
+       {
+        "n": "3",
+        "senar": 8,
+        "wilayah": "medium"
+       },
+       {
+        "n": "4",
+        "senar": 9,
+        "wilayah": "medium"
+       }
+      ]
+     ]
+    },
+    {
+     "kelompok": 2,
+     "B.b": [
+      [
+       {
+        "n": "0",
+        "senar": null,
+        "wilayah": null
+       },
+       {
+        "n": "3'",
+        "senar": 13,
+        "wilayah": "low"
+       },
+       {
+        "n": "4'",
+        "senar": 14,
+        "wilayah": "low"
+       },
+       {
+        "n": "5'",
+        "senar": 15,
+        "wilayah": "low"
+       }
+      ],
+      [
+       {
+        "n": "0",
+        "senar": null,
+        "wilayah": null
+       },
+       {
+        "n": "4'",
+        "senar": 14,
+        "wilayah": "low"
+       },
+       {
+        "n": "5'",
+        "senar": 15,
+        "wilayah": "low"
+       },
+       {
+        "n": "1''",
+        "senar": 16,
+        "wilayah": "lower"
+       }
+      ]
+     ],
+     "A.b": [
+      [
+       {
+        "n": "0",
+        "senar": null,
+        "wilayah": null
+       },
+       {
+        "n": "3",
+        "senar": 8,
+        "wilayah": "medium"
+       },
+       {
+        "n": "4",
+        "senar": 9,
+        "wilayah": "medium"
+       },
+       {
+        "n": "5",
+        "senar": 10,
+        "wilayah": "medium"
+       }
+      ],
+      [
+       {
+        "n": "0",
+        "senar": null,
+        "wilayah": null
+       },
+       {
+        "n": "4",
+        "senar": 9,
+        "wilayah": "medium"
+       },
+       {
+        "n": "5",
+        "senar": 10,
+        "wilayah": "medium"
+       },
+       {
+        "n": "1'",
+        "senar": 11,
+        "wilayah": "low"
+       }
+      ]
+     ]
+    },
+    {
+     "kelompok": 3,
+     "B.b": [
+      [
+       {
+        "n": "0",
+        "senar": null,
+        "wilayah": null
+       },
+       {
+        "n": "1''",
+        "senar": 16,
+        "wilayah": "lower"
+       },
+       {
+        "n": "5'",
+        "senar": 15,
+        "wilayah": "low"
+       },
+       {
+        "n": "4'",
+        "senar": 14,
+        "wilayah": "low"
+       }
+      ],
+      [
+       {
+        "n": "0",
+        "senar": null,
+        "wilayah": null
+       },
+       {
+        "n": "5'",
+        "senar": 15,
+        "wilayah": "low"
+       },
+       {
+        "n": "4'",
+        "senar": 14,
+        "wilayah": "low"
+       },
+       {
+        "n": "3'",
+        "senar": 13,
+        "wilayah": "low"
+       }
+      ]
+     ],
+     "A.b": [
+      [
+       {
+        "n": "0",
+        "senar": null,
+        "wilayah": null
+       },
+       {
+        "n": "1'",
+        "senar": 11,
+        "wilayah": "low"
+       },
+       {
+        "n": "5",
+        "senar": 10,
+        "wilayah": "medium"
+       },
+       {
+        "n": "4",
+        "senar": 9,
+        "wilayah": "medium"
+       }
+      ],
+      [
+       {
+        "n": "0",
+        "senar": null,
+        "wilayah": null
+       },
+       {
+        "n": "5",
+        "senar": 10,
+        "wilayah": "medium"
+       },
+       {
+        "n": "4",
+        "senar": 9,
+        "wilayah": "medium"
+       },
+       {
+        "n": "3",
+        "senar": 8,
+        "wilayah": "medium"
+       }
+      ]
+     ]
+    },
+    {
+     "kelompok": 4,
+     "B.b": [
+      [
+       {
+        "n": "0",
+        "senar": null,
+        "wilayah": null
+       },
+       {
+        "n": "4'",
+        "senar": 14,
+        "wilayah": "low"
+       },
+       {
+        "n": "3'",
+        "senar": 13,
+        "wilayah": "low"
+       },
+       {
+        "n": "2'",
+        "senar": 12,
+        "wilayah": "low"
+       }
+      ],
+      [
+       {
+        "n": "0",
+        "senar": null,
+        "wilayah": null
+       },
+       {
+        "n": "3'",
+        "senar": 13,
+        "wilayah": "low"
+       },
+       {
+        "n": "2'",
+        "senar": 12,
+        "wilayah": "low"
+       },
+       {
+        "n": "1'",
+        "senar": 11,
+        "wilayah": "low"
+       }
+      ]
+     ],
+     "A.b": [
+      [
+       {
+        "n": "0",
+        "senar": null,
+        "wilayah": null
+       },
+       {
+        "n": "4",
+        "senar": 9,
+        "wilayah": "medium"
+       },
+       {
+        "n": "3",
+        "senar": 8,
+        "wilayah": "medium"
+       },
+       {
+        "n": "2",
+        "senar": 7,
+        "wilayah": "medium"
+       }
+      ],
+      [
+       {
+        "n": "0",
+        "senar": null,
+        "wilayah": null
+       },
+       {
+        "n": "3",
+        "senar": 8,
+        "wilayah": "medium"
+       },
+       {
+        "n": "2",
+        "senar": 7,
+        "wilayah": "medium"
+       },
+       {
+        "n": "1",
+        "senar": 6,
+        "wilayah": "medium"
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

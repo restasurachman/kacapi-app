@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0",
+  "repertoire": { "id": "contoh-uji-001", "title": "CONTOH UJI (bukan repertoar sebenarnya)", "composer": "-", "description": "Data ilustrasi untuk menguji impor, dua tangan, dan sinkronisasi. Bukan pola penjarian baku.", "tempo": 90 },
+  "events": [
+    { "id": "e1", "timestamp": 0, "stringNumber": 3, "hand": "A", "finger": "b", "technique": "sintreuk" },
+    { "id": "e2", "timestamp": 500, "stringNumber": 15, "hand": "B", "finger": "a", "technique": "toel" },
+    { "id": "e3", "timestamp": 1000, "stringNumber": 8, "hand": "B", "finger": "c", "technique": "custom" },
+    { "id": "e4", "timestamp": 1500, "stringNumber": 18, "hand": "A", "finger": "b", "technique": "toel" },
+    { "id": "e5", "timestamp": 2000, "stringNumber": 5, "hand": "A", "finger": "c", "technique": "sintreuk" },
+    { "id": "e6", "timestamp": 2000, "stringNumber": 14, "hand": "B", "finger": "b", "technique": "toel" }
+  ]
+}

@@ -10,7 +10,7 @@ export function Team() {
   const m = team.find((x) => x.id === id);
   return (
     <div className="wrap">
-      <h1>Tim Dar-Der-Dor</h1>
+      <h1>Tim JosJis 3 Multimedia I</h1>
       <p className="muted" style={{ maxWidth: '62ch' }}>Virtual Kacapi 20 dikembangkan untuk mengenalkan dan melestarikan kacapi Sunda melalui pembelajaran digital interaktif. Pilih anggota untuk melihat profilnya.
 
       </p>
