@@ -109,3 +109,110 @@
   .sl-eyebrow{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.sl .sl-card,.sl .sl-tl li,.sl .sl-points li{animation:none}.sl-card{transition:none}}
+
+
+/* ===== Foto & komposisi editorial (modern documentary) ===== */
+.sl{--pad:clamp(18px,3.4vw,48px)}
+.sl-fr{position:relative;min-height:100%;display:flex;flex-direction:column;isolation:isolate}
+.sl-in{position:relative;z-index:1;display:flex;flex-direction:column;flex:1;min-width:0}.sl-in>*{flex:1 1 auto}
+
+/* Latar foto (penuh atau sebagian) */
+.sl-bg{position:absolute;z-index:0;inset:calc(var(--pad)*-1);overflow:hidden;pointer-events:none}
+.sl-bg i{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat;animation:slKb 11s ease-out both}
+.sl-bg::after{content:"";position:absolute;inset:0}
+@keyframes slKb{from{transform:scale(1.07)}to{transform:scale(1)}}
+
+/* Ornamen kawung (motif Sunda): garis tipis transparan, hanya aksen sudut */
+.sl-orn{position:absolute;z-index:0;pointer-events:none;width:clamp(150px,24vw,270px);aspect-ratio:1;right:calc(var(--pad)*-1);top:calc(var(--pad)*-1);opacity:.5;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23673AB7' stroke-width='1.3'%3E%3Cellipse cx='22' cy='11' rx='6.5' ry='11'/%3E%3Cellipse cx='22' cy='33' rx='6.5' ry='11'/%3E%3Cellipse cx='11' cy='22' rx='11' ry='6.5'/%3E%3Cellipse cx='33' cy='22' rx='11' ry='6.5'/%3E%3C/g%3E%3Ccircle cx='22' cy='22' r='2' fill='%23E7B65C'/%3E%3C/svg%3E");-webkit-mask-image:radial-gradient(circle at 100% 0,#000 15%,transparent 72%);mask-image:radial-gradient(circle at 100% 0,#000 15%,transparent 72%)}
+.sl-ghost{position:absolute;z-index:0;right:0;bottom:0;font:700 clamp(80px,14vw,170px)/1 Poppins,sans-serif;color:transparent;-webkit-text-stroke:2px rgba(103,58,183,.10);pointer-events:none;user-select:none}
+.sl-chrome{position:absolute;z-index:3;left:0;right:0;top:calc(var(--pad)*-.74);display:flex;justify-content:space-between;gap:12px;font:600 10px Poppins,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--t2);pointer-events:none}
+.sl-chrome span:first-child::before{content:"";display:inline-block;width:22px;height:2px;background:var(--g);vertical-align:middle;margin-right:8px}
+
+/* Foto berbingkai */
+.sl-ph{position:relative;z-index:2;counter-reset:ph;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;height:clamp(110px,34vw,170px);margin-bottom:14px;order:-1}
+.ph{position:relative;margin:0;overflow:hidden;background:#EFE9FA;border:5px solid #fff;border-radius:4px;box-shadow:0 14px 30px rgba(20,8,48,.28);counter-increment:ph;animation:phIn .65s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*.12s + .12s)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph::after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.5);pointer-events:none}
+.ph::before{content:counter(ph,decimal-leading-zero);position:absolute;z-index:2;top:0;left:0;background:var(--g);color:var(--p);font:700 11px Poppins,sans-serif;padding:2px 8px}
+.ph figcaption{position:absolute;z-index:2;left:0;bottom:0;max-width:94%;background:rgba(50,23,94,.84);color:#fff;font:500 11px/1.35 Inter,sans-serif;padding:4px 10px}
+.ph-empty{position:absolute;inset:0;display:grid;place-content:center;gap:2px;text-align:center;padding:8px;border:2px dashed var(--s);background:repeating-linear-gradient(45deg,#F3EDFB 0 8px,#fff 8px 16px);color:var(--p);font:500 11px Inter,sans-serif}
+.ph-empty b{font:600 12px Poppins,sans-serif}.ph-empty span{opacity:.75;word-break:break-all}
+@keyframes phIn{from{opacity:0;translate:0 16px;scale:.97}to{opacity:1;translate:0 0;scale:1}}
+
+/* Warna terang untuk teks di atas foto gelap */
+.sl.title .sl-chrome,.L-cover .sl-chrome,.L-glass.has-bg .sl-chrome,.L-band.has-bg .sl-chrome{color:rgba(255,255,255,.82)}
+.sl.title .sl-ghost,.L-cover .sl-ghost{-webkit-text-stroke-color:rgba(255,255,255,.13)}
+.sl-orn{--o:1}
+.L-cover .sl-orn{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23E7B65C' stroke-width='1.1'%3E%3Cellipse cx='22' cy='11' rx='6.5' ry='11'/%3E%3Cellipse cx='22' cy='33' rx='6.5' ry='11'/%3E%3Cellipse cx='11' cy='22' rx='11' ry='6.5'/%3E%3Cellipse cx='33' cy='22' rx='11' ry='6.5'/%3E%3C/g%3E%3Ccircle cx='22' cy='22' r='2' fill='%23FFFFFF'/%3E%3C/svg%3E")}.L-glass .sl-orn{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23E7B65C' stroke-width='1.1'%3E%3Cellipse cx='22' cy='11' rx='6.5' ry='11'/%3E%3Cellipse cx='22' cy='33' rx='6.5' ry='11'/%3E%3Cellipse cx='11' cy='22' rx='11' ry='6.5'/%3E%3Cellipse cx='33' cy='22' rx='11' ry='6.5'/%3E%3C/g%3E%3Ccircle cx='22' cy='22' r='2' fill='%23FFFFFF'/%3E%3C/svg%3E")}
+.L-cover.has-bg .sl-title h1,.L-cover.has-bg .sl-title p{text-shadow:0 2px 14px rgba(20,8,48,.45)}
+.L-cover .sl-bg::after{background:linear-gradient(100deg,rgba(32,12,64,.93) 0,rgba(32,12,64,.74) 48%,rgba(32,12,64,.38) 100%)}
+.L-band .sl-bg::after{background:linear-gradient(100deg,rgba(32,12,64,.92),rgba(103,58,183,.55))}
+.L-band.has-bg .sl-head h2{color:#fff}.L-band.has-bg .sl-head h2::after{background:var(--g)}
+.L-glass .sl-bg::after{background:linear-gradient(160deg,rgba(32,12,64,.9),rgba(50,23,94,.62))}
+.L-glass.has-bg .sl-head h2{color:#fff}
+.L-glass.has-bg .sl-card{background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:rgba(255,255,255,.6)}
+.L-glass .sl-ph{display:none}
+.L-glass.has-bg .sl-ghost{-webkit-text-stroke-color:rgba(255,255,255,.14)}
+
+/* Slide judul memakai foto: ilustrasi skema disembunyikan */
+.L-cover.has-photos .sl-title{grid-template-columns:1fr}
+.L-cover.has-photos .sl-art{display:none}
+.L-collage.has-photos .sl-grid.karakter{grid-template-columns:repeat(2,1fr)}
+
+/* ---- Desktop: komposisi asimetris ---- */
+@media(min-width:761px){
+  .sl-ph{height:auto;margin:0;order:0;display:block}
+  .sl-chrome{font-size:10.5px}
+
+  /* COVER: teks kiri, kolase foto miring kanan */
+  .L-cover.has-photos{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:clamp(16px,3vw,40px);align-items:center}
+  .L-cover .sl-ph{position:relative;width:100%;aspect-ratio:5/4}
+  .L-cover .ph{position:absolute}
+  .L-cover .ph:nth-child(1){left:0;top:8%;width:57%;aspect-ratio:4/5;transform:rotate(-3deg);z-index:1}
+  .L-cover .ph:nth-child(2){right:0;top:0;width:46%;aspect-ratio:1;transform:rotate(4deg);z-index:2}
+  .L-cover .ph:nth-child(3){right:6%;bottom:0;width:52%;aspect-ratio:4/3;transform:rotate(-2deg);z-index:3}
+  .L-cover .sl-ph[data-n="1"] .ph{left:6%;top:0;width:88%;height:100%;aspect-ratio:auto;transform:rotate(2deg)}
+  .L-cover .sl-ph[data-n="2"] .ph:nth-child(1){top:4%;width:55%}
+  .L-cover .sl-ph[data-n="2"] .ph:nth-child(2){top:auto;bottom:0;width:52%;aspect-ratio:4/3}
+
+  /* SPLIT: bingkai foto tegak kiri dengan garis emas bergeser */
+  .L-split.has-photos{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,2fr);column-gap:clamp(22px,3.4vw,46px);align-items:stretch}
+  .L-split.has-photos .sl-text{column-gap:22px}
+  .L-split.has-photos .sl-text .sl-body p{font-size:clamp(15px,1.7vw,21px);padding:clamp(12px,1.5vw,20px)}
+  .L-split.has-photos .sl-points{font-size:clamp(13px,1.35vw,17px);gap:8px}.L-split.has-photos .sl-points li{padding:8px 12px}
+  .L-split .sl-ph{order:-1;display:grid;gap:14px;grid-auto-flow:row;grid-auto-rows:1fr;margin:8px 14px 14px 0;isolation:isolate}
+  .L-split .sl-ph::before{content:"";position:absolute;inset:0;transform:translate(14px,14px);border:2px solid var(--g);z-index:-1}
+  .L-split .ph{min-height:130px}
+
+  /* BAND: foto latar menjadi pita atas, foto kecil bertumpuk di kanan */
+  .L-band .sl-bg{bottom:auto;height:calc(var(--pad) + clamp(74px,8.4vw,86px))}
+  .L-band .sl-ph{position:absolute;right:0;top:calc(var(--pad)*.02);display:flex;gap:0;width:auto}
+  .L-band .ph{width:clamp(70px,8.4vw,90px);aspect-ratio:4/3;border-width:4px}
+  .L-band .ph+.ph{margin-left:-16px}
+  .L-band .ph:nth-child(1){transform:rotate(-4deg)}.L-band .ph:nth-child(2){transform:rotate(3deg)}.L-band .ph:nth-child(3){transform:rotate(-2deg)}
+  .L-band .ph::before{display:none}
+  .L-band .sl-orn{top:auto;bottom:calc(var(--pad)*-1);right:auto;left:calc(var(--pad)*-1);-webkit-mask-image:radial-gradient(circle at 0 100%,#000 15%,transparent 72%);mask-image:radial-gradient(circle at 0 100%,#000 15%,transparent 72%)}
+
+  /* GLASS: ornamen emas di kiri atas */
+  .L-glass .sl-orn{right:auto;left:calc(var(--pad)*-1);-webkit-mask-image:radial-gradient(circle at 0 0,#000 15%,transparent 72%);mask-image:radial-gradient(circle at 0 0,#000 15%,transparent 72%)}
+
+  /* COLLAGE: mosaik foto kiri, kartu kanan */
+  .L-collage.has-photos{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);column-gap:clamp(16px,2.6vw,34px);align-items:stretch}
+  .L-collage .sl-ph{order:-1;display:grid;gap:10px;grid-template-columns:1fr 1fr;grid-template-rows:1.7fr 1fr;grid-auto-flow:row;margin-top:6px}
+  .L-collage.has-photos .sl-grid.karakter{gap:10px}
+  .L-collage.has-photos .sl-card{display:flex;gap:12px;align-items:flex-start;padding:10px 12px}
+  .L-collage.has-photos .sl-card .sl-badge{flex:none;margin:0;width:32px;height:32px;font-size:12px}
+  .L-collage.has-photos .sl-card p{font-size:clamp(13px,1.35vw,16px);line-height:1.45}
+  .L-collage .ph:nth-child(1){grid-column:1/-1}
+  .L-collage .sl-ph[data-n="1"]{grid-template-rows:1fr}
+  .L-collage .sl-ph[data-n="2"] .ph:nth-child(2){grid-column:1/-1}
+  .L-collage .sl-orn{top:auto;bottom:calc(var(--pad)*-1);-webkit-mask-image:radial-gradient(circle at 100% 100%,#000 15%,transparent 72%);mask-image:radial-gradient(circle at 100% 100%,#000 15%,transparent 72%)}
+}
+@media(max-width:760px){
+  .sl-ph{margin-top:8px}
+  .sl-ghost{display:none}.sl-chrome span:first-child{display:none}.sl-chrome{justify-content:flex-end}
+  .L-band .sl-bg{bottom:auto;height:calc(var(--pad) + 92px)}
+  .L-cover .sl-bg::after{background:linear-gradient(180deg,rgba(32,12,64,.88),rgba(32,12,64,.72))}
+}
+@media(prefers-reduced-motion:reduce){.sl-bg i,.ph{animation:none}}

@@ -1,6 +1,7 @@
 // LearningSlideViewer: satu slide aktif, navigasi manual (titik/nomor, tombol, panah keyboard, swipe). Tanpa autoplay.
 import { useEffect, useRef, useState } from 'react';
 import { TitleSlide, TextSlide, TimelineSlide, GridSlide, DiagramSlide, ComparisonSlide, InteractiveSlide } from './templates.jsx';
+import SlideFrame from './SlideFrame.jsx';
 import { DRAF } from '../../content/materi.js';
 import '../../styles/slides.css';
 
@@ -8,10 +9,10 @@ const TEMPLATES = { title: TitleSlide, text: TextSlide, timeline: TimelineSlide,
 const STATUS = { draf: DRAF, placeholder: 'Materi belum diisi: menunggu bahan ajar.' };
 const p2 = (n) => String(n).padStart(2, '0');
 
-export function SlideRenderer({ slide }) {
+export function SlideRenderer({ slide, index = 0, total = 0 }) {
   const T = TEMPLATES[slide.type];
   if (!T) return <p className="empty">Tipe slide tidak dikenal: {slide.type}</p>;
-  return <><T s={slide} />{STATUS[slide.status] && <span className="chip sl-status">{STATUS[slide.status]}</span>}</>;
+  return <><SlideFrame slide={slide} index={index} total={total}><T s={slide} /></SlideFrame>{STATUS[slide.status] && <span className="chip sl-status">{STATUS[slide.status]}</span>}</>;
 }
 export const SlideProgress = ({ i, n }) => <div className="sl-prog" role="progressbar" aria-label="Kemajuan materi" aria-valuemin={1} aria-valuemax={n} aria-valuenow={i + 1}><i style={{ width: `${((i + 1) / n) * 100}%` }} /></div>;
 export function SlideIndicator({ slides, i, go }) {
@@ -46,7 +47,7 @@ export default function LearningSlideViewer({ slides, label = 'Materi' }) {
     <section className="sv" role="region" aria-roledescription="carousel" aria-label={label}>
       <div className="sv-stage" onPointerDown={down} onPointerUp={up} onPointerCancel={() => (start.current = null)}>
         <div key={s.id} className={'sl ' + s.type} data-dir={dir} role="group" aria-roledescription="slide" aria-label={`${i + 1} dari ${n}: ${s.title}`}>
-          <SlideRenderer slide={s} />
+          <SlideRenderer slide={s} index={i} total={n} />
         </div>
       </div>
       <div className="sv-bar">

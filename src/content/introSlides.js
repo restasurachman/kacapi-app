@@ -6,12 +6,13 @@
 // Halaman Pengenalan hanya memuat: pengertian, sejarah, fungsi, dan karakteristik.
 // Bagian-bagian instrumen (anatomi) dan susunan nada ada di halaman Bagian Kacapi, bukan di sini.
 import { materi1 as m, sejarah, overview } from './materi.js';
+import { introMedia } from './introMedia.js';
 
 const p2 = (n) => String(n).padStart(2, '0');
 
 // Dipanggil saat render (bukan saat impor), dibaca langsung dari materi.js.
 export function getIntroSlides() {
-  return [
+  const slides = [
     { id: 'slide-01', type: 'title', title: 'Mengenal Kacapi Sunda', subtitle: 'Pengenalan instrumen petik Sunda', content: [overview.kacapi], status: 'draf' },
     { id: 'slide-02', type: 'text', title: 'Pengertian Kacapi', content: [m.pengertian], points: m.pengertianPoin, status: 'draf' },
     { id: 'slide-03', type: 'timeline', title: 'Sejarah Singkat', items: sejarah, status: 'draf' },
@@ -21,4 +22,6 @@ export function getIntroSlides() {
     },
     { id: 'slide-05', type: 'grid', variant: 'karakter', title: 'Karakteristik Kacapi', items: m.karakteristik.map((text, i) => ({ badge: p2(i + 1), text })), status: 'draf' },
   ];
+  // Foto dan komposisi tiap slide diatur terpisah di introMedia.js.
+  return slides.map((sl) => ({ ...sl, ...introMedia[sl.id] }));
 }
